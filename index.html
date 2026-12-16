@@ -44,10 +44,7 @@ label{font-size:.85rem;font-weight:600;color:var(--mut)}.row{display:flex;gap:.5
 @keyframes pop{from{transform:scale(.85);opacity:0}}.cf{position:fixed;top:-2rem;font-size:1.6rem;animation:fall 2.6s linear forwards;z-index:10}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .warn{background:#f3dcd4;color:#6a3027;border-radius:14px;padding:.5rem .8rem;margin:.4rem 0;font-size:.9rem}
-</style><style id="mobile-copilot-improvements">
-@media(max-width:640px){main{padding:.8rem .7rem 7rem}.card{padding:.85rem;border-radius:18px}.lv button{min-height:92px;padding:.7rem;gap:.3rem}.lv button em{line-height:1.35}.sum{gap:.25rem}.sum .mut{font-size:.74rem}nav button{min-width:68px}input[type="date"]{min-width:0}.row .f{min-width:0}}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sage2);outline-offset:2px}
-</style></head><body><main id="app"></main><div id="modal"></div><nav id="nav"></nav>
+</style><meta name="theme-color" content="#5f7f67"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"></head><body><main id="app"></main><div id="modal"></div><nav id="nav"></nav>
 <script>
 const LV=[0,5,10,20],NM=['Não feito','Good','Great','Amazing'],IC=['—','○','♡','☆'];
 const CATS=['Leitura','Saúde e bem-estar','Vida social','Aprendizado','Viagens','Conquistas pessoais','Finanças','Educação'];
@@ -84,8 +81,7 @@ function migrate(d){if(!d||!d.goals||!d.logs)return null;
   ren('g6','Skincare diário',['Lavar o rosto','Rotina de skincare (manhã ou noite)','Rotina completa de manhã e à noite'],'Cuidado com o rosto',['Fazer a limpeza facial','Realizar a rotina de skincare pela manhã ou à noite','Realizar as rotinas de skincare da manhã e da noite']);d.v=3}
  d.ps=d.ps||{};d.shop=d.shop||SHOP();d.redeems=d.redeems||[];d.goals.forEach(g=>{g.steps=g.steps||[];g.cl=g.cl||{f:0,m:0,c:0,d:0};g.lv=g.lv||['','','']});delete d.rewards;delete d.claims;return d}
 let S=null;try{const raw=localStorage.getItem('meu2027');if(raw){let o=null;try{o=JSON.parse(raw)}catch(e){}if(!o||(o.v||1)<3)localStorage.setItem('meu2027_bkp'+(o?o.v||1:'x'),raw);S=migrate(o)}}catch(e){}
-if(!S)S=seed();if(S.theme)document.documentElement.dataset.theme=S.theme;
-try{localStorage.setItem('meu2027',JSON.stringify(S))}catch(e){}
+if(!S)S=seed();if(S.theme)document.documentElement.dataset.theme=S.theme;try{localStorage.setItem('meu2027',JSON.stringify(S))}catch(e){}
 const save=()=>{try{localStorage.setItem('meu2027',JSON.stringify(S))}catch(e){}};
 const now=new Date(),real=iso(now),today=real<'2027-01-01'?'2027-01-01':real>'2027-12-31'?'2027-12-31':real;
 let tab='ini',sel=today,cm=+today.slice(5,7)-1,cv='mes',ed=null,modal='',mfn=null;
@@ -188,7 +184,7 @@ function evo(){const M=Array.from({length:12},(_,i)=>{const a=iso(new Date(2027,
 function dados(){return`<h2>Meus dados</h2><div class="card"><p>Os registros ficam salvos neste navegador, neste aparelho. Não há sincronização entre dispositivos: use o backup para levar seus dados.</p><div class="row"><button class="btn p" onclick="dj()">Exportar backup (JSON)</button><button class="btn" onclick="dc()">Exportar registros (CSV)</button></div><label style="display:block;margin-top:.8rem">Importar backup JSON</label><input type="file" accept=".json,application/json" onchange="im(this)"><div id="er" class="warn" hidden></div><button class="btn d" onclick="ask('Restaurar os dados originais? Todos os seus registros atuais serão apagados.',()=>{S=seed();save();rend()})">Restaurar dados originais</button></div>
 <div class="card"><button class="btn" onclick="th()">Alternar tema claro/escuro</button></div>`}
 const th=()=>{const r=document.documentElement,n=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark'?'light':'dark';r.dataset.theme=n;S.theme=n;save()};
-function dw(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function dw(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
 const dj=()=>dw('meu2027-backup.json',JSON.stringify(S,null,1),'application/json');
 function dc(){const rows=['data,meta,categoria,nivel,xp'];Object.keys(S.logs).sort().forEach(d=>{for(const id in S.logs[d]){const g=G(id);if(g)rows.push([d,'"'+g.name.replace(/"/g,'""')+'"',g.cat,NM[S.logs[d][id]],LV[S.logs[d][id]]].join(','))}});dw('meu2027-registros.csv','\ufeff'+rows.join('\n'),'text/csv')}
 function im(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=migrate(JSON.parse(r.result));if(!d)throw 0;ask('Importar este backup? Ele substituirá os dados atuais.',()=>{S=d;if(S.theme)document.documentElement.dataset.theme=S.theme;save();rend()})}catch(e){const b=$('#er');b.hidden=false;b.textContent='Arquivo inválido. Escolha um backup JSON exportado por este aplicativo.'}};r.readAsText(f)}
@@ -202,4 +198,4 @@ function ssv(){const r=shopEd,v=i=>$(i).value.trim(),c=Math.round(+v('#s_c'));if
 const TABS=[['ini','🐢','Início',ini],['dia','☀️','Meu dia',dia],['cal','📅','Calendário',cal],['metas','🎯','Metas',metas],['pr','🎁','Lojinha',loja],['evo','📈','Evolução',evo],['dados','💾','Dados',dados]];
 function rend(){const t=TABS.find(x=>x[0]==tab);$('#app').innerHTML=t[3]();$('#modal').innerHTML=modal;$('#nav').innerHTML=TABS.map(x=>`<button class="${x[0]==tab?'on':''}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('')}
 rend();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>
