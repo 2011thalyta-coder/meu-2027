@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Meu 2027</title>
+<meta name="claude:search" content="Aplicativo pessoal em português para acompanhar metas, hábitos e projetos ao longo de 2027, com XP em três níveis (Good, Great, Amazing), calendário, mapa de calor e recompensas. Visual de planner em verde sálvia e creme, inspirado no Tortoise Method.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f4ea;--card:#fffdf7;--ink:#3b3029;--mut:#7d6f63;--sage:#a9bc9f;--sage2:#5f7f67;--rose:#c9948c;--sand:#e6d5b8;--line:#e8dfcc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241f1b;--card:#2f2823;--ink:#f1e9da;--mut:#b5a695;--sage:#6f8a6e;--sage2:#a9c4a0;--rose:#d9a49c;--sand:#5a4d3c;--line:#443a31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#241f1b;--card:#2f2823;--ink:#f1e9da;--mut:#b5a695;--sage:#6f8a6e;--sage2:#a9c4a0;--rose:#d9a49c;--sand:#5a4d3c;--line:#443a31;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:'Caveat Brush',cursive;font-weight:400;margin:0 0 .4rem;letter-spacing:.01em}h1{font-size:2.4rem}h2{font-size:1.7rem}h3{font-size:1.3rem}
+main{max-width:920px;margin:0 auto;padding:1rem 1rem 6rem}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:.2rem;overflow-x:auto;background:var(--card);border-top:1px solid var(--line);padding:.4rem .5rem calc(.4rem + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;min-width:64px;border:0;background:none;color:var(--mut);font:600 .78rem Nunito;padding:.4rem .2rem;border-radius:12px;cursor:pointer}
+nav button b{display:block;font-size:1.25rem}nav button.on{background:var(--sage);color:#2b3a2d}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1rem 1.1rem;margin:0 0 .9rem}
+.grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.grid .card{margin:0}
+.mut{color:var(--mut);font-size:.88rem}.big{font:2.2rem 'Caveat Brush';line-height:1}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin:.4rem 0}.bar i{display:block;height:100%;background:var(--sage2);border-radius:9px;transition:width .5s}
+.bar.r i{background:var(--rose)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:.4rem .8rem;cursor:pointer;font-weight:600}.btn.p{background:var(--sage2);color:#fff;border-color:var(--sage2)}.btn.d{color:#a5483f}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:.45rem .6rem;margin:.2rem 0 .5rem}
+label{font-size:.85rem;font-weight:600;color:var(--mut)}.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.row .f{flex:1 1 120px}
+.hab{border-top:1px dashed var(--line);padding:.7rem 0}.hab:first-of-type{border-top:0}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;margin-top:.4rem}
+.lv button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:.45rem .2rem;cursor:pointer;font-size:.8rem;font-weight:600;transition:transform .15s}
+.lv button:active{transform:scale(.94)}
+.lv button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:.1rem;min-height:4.6rem;padding:.55rem .6rem;white-space:normal;overflow-wrap:anywhere;font-size:.82rem;line-height:1.25}
+.lv button span{font-weight:800}.lv button em{font-style:normal;font-weight:400}
+.lv button.on1,.lv button.on2,.lv button.on3{box-shadow:0 0 0 2px var(--ink)}.lv button.on2{color:#2f2420}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;text-align:center}.sum .big{font-size:1.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}.chip{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:.35rem .8rem;cursor:pointer;font-weight:600;font-size:.85rem}.chip.on{background:var(--sage);color:#2b3a2d;border-color:var(--sage2)}
+.hc .pg{text-align:right}.hc summary,details.card summary{cursor:pointer}
+@media(max-width:640px){.lv{grid-template-columns:repeat(2,1fr)}.sum .big{font-size:1.4rem}}
+.lv button.on1{background:var(--sand)}.lv button.on2{background:var(--rose);color:#fff}.lv button.on3{background:var(--sage2);color:#fff}.lv button.on0{background:var(--line)}
+.tag{display:inline-block;border-radius:20px;padding:.05rem .6rem;font-size:.78rem;background:var(--sand);margin-right:.3rem}.tag.s{background:var(--sage);color:#2b3a2d}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal div{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);padding:.25rem;font-size:.8rem;cursor:pointer;position:relative}
+.cal .h{aspect-ratio:auto;border:0;cursor:default;text-align:center;color:var(--mut)}.cal .e{border:0;cursor:default}
+.c1{background:var(--sand)}.c2{background:var(--rose);color:#fff}.c3{background:var(--sage2);color:#fff}.cal .t{outline:2px solid var(--ink)}.cal .s{outline:2px solid var(--rose)}
+.heat{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:14px;gap:3px;overflow-x:auto;padding-bottom:.4rem}.heat i{border-radius:4px;background:var(--line)}
+.heat .h1{background:#d6e0cf}.heat .h2{background:var(--sage)}.heat .h3{background:var(--sage2)}
+.ov{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:9;padding:1rem}.ov .card{max-width:420px;text-align:center;animation:pop .35s}
+@keyframes pop{from{transform:scale(.85);opacity:0}}.cf{position:fixed;top:-2rem;font-size:1.6rem;animation:fall 2.6s linear forwards;z-index:10}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.warn{background:#f3dcd4;color:#6a3027;border-radius:14px;padding:.5rem .8rem;margin:.4rem 0;font-size:.9rem}
+</style><style id="mobile-copilot-improvements">
+@media(max-width:640px){main{padding:.8rem .7rem 7rem}.card{padding:.85rem;border-radius:18px}.lv button{min-height:92px;padding:.7rem;gap:.3rem}.lv button em{line-height:1.35}.sum{gap:.25rem}.sum .mut{font-size:.74rem}nav button{min-width:68px}input[type="date"]{min-width:0}.row .f{min-width:0}}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sage2);outline-offset:2px}
+</style></head><body><main id="app"></main><div id="modal"></div><nav id="nav"></nav>
+<script>
+const LV=[0,5,10,20],NM=['Não feito','Good','Great','Amazing'],IC=['—','○','♡','☆'];
+const CATS=['Leitura','Saúde e bem-estar','Vida social','Aprendizado','Viagens','Conquistas pessoais','Finanças','Educação'];
+const PH=['Devagar e sempre.','A consistência importa mais do que a perfeição.','Um passo pequeno ainda é um passo.','Descansar também faz parte do caminho.','O total nunca diminui. Só cresce.','Hoje o mínimo já conta.'];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)};
+const fmt=(s,o)=>pd(s).toLocaleDateString('pt-BR',o);
+const H=(id,n,c,l,fk,fn)=>({id,name:n,cat:c,type:'habit',lv:l,fk,fn,prio:false,arch:false,cl:{f:0,m:0,c:0,d:0},steps:[],notes:''});
+const P=(id,n,c)=>({id,name:n,cat:c,type:'project',lv:['','',''],fk:'',fn:1,prio:false,arch:false,cl:{f:0,m:0,c:0,d:0},steps:[],notes:''});
+const SHOP=()=>[[1,'🧖‍♀️','Noite de spa em casa',150,'R$ 0'],[1,'🎬','Sessão de cinema em casa com petiscos',200,'R$ 0–15'],[1,'🍰','Sobremesa especial',250,'R$ 10–20'],[1,'☕','Café em uma cafeteria',300,'R$ 15–30'],[1,'🧋','Experimentar uma bebida diferente em uma cafeteria',350,''],[2,'🎀','Comprar um mimo de até R$ 30 da wishlist',450,'até R$ 30'],[2,'🧴','Comprar um produto de skincare',500,'R$ 30–50'],[2,'🎟️','Ir ao cinema',600,'R$ 30–60'],[2,'🍣','Sair para comer comida japonesa',700,'R$ 50–80'],[2,'🛍️','Comprar um acessório da wishlist',800,'R$ 40–80'],[3,'🚶‍♀️','Fazer um passeio diferente no fim de semana',900,''],[3,'🍽️','Jantar em um restaurante especial',1000,'R$ 80–120'],[3,'🎭','Ir a uma peça de teatro ou evento cultural',1200,'R$ 50–120'],[3,'👗','Comprar uma roupa da wishlist',1500,'R$ 100–150'],[3,'🌊','Fazer um passeio especial pelo Rio',2000,'R$ 50–150']].map(([l,i,n,c,e],k)=>({id:'s'+(k+1),icon:i,name:n,cost:c,est:e,lvl:l}));
+function seed(){return{v:3,goals:[
+H('g1','Ler 2 livros por mês (leitura diária)',CATS[0],['Ler 2 páginas','Ler 15 páginas','Ler 30 páginas ou mais'],'daily',1),
+H('g2','Ler a Bíblia todos os dias',CATS[0],['Ler um versículo','Ler um capítulo','Ler vários capítulos ou o plano do dia'],'daily',1),
+H('g3','Academia 3 vezes por semana',CATS[1],['5 minutos de mobilidade ou exercícios','Treino de 30 minutos','Treino completo planejado'],'weekly',3),
+H('g4','Rotina de sono (dormir às 23h)',CATS[1],['Largar o celular 15 min antes de deitar','Deitar até 23h30','Dormir às 23h'],'daily',1),
+P('g5','Reduzir o peso de 57 kg para 50 kg, de forma gradual e saudável',CATS[1]),
+H('g6','Cuidado com o rosto',CATS[1],['Fazer a limpeza facial','Realizar a rotina de skincare pela manhã ou à noite','Realizar as rotinas de skincare da manhã e da noite'],'daily',1),
+H('g7','Cuidado com o corpo',CATS[1],['Realizar a higiene corporal básica','Realizar a rotina completa de higiene corporal','Realizar a rotina de higiene corporal com cuidados extras, como hidratação ou esfoliação'],'daily',1),
+H('g8','Limitar o tempo de tela a 5 horas por dia',CATS[1],['Uma pausa de 10 min sem tela','Ficar dentro de 5 horas','Terminar o dia bem abaixo de 5 horas'],'daily',1),
+H('g9','Sair com amigos 1 vez por mês',CATS[2],['Mandar mensagem a um amigo','Ligar para um amigo','Encontrar amigos pessoalmente'],'monthly',1),
+H('g10','Aprender espanhol para a Bolívia',CATS[3],['Estudar 5 minutos','Estudar 20 minutos','Estudar 40 minutos ou praticar conversação'],'daily',1),
+P('g11','Viagem à Europa (janeiro e fevereiro de 2027)',CATS[4]),P('g12','Viagem à Bolívia (dezembro de 2027)',CATS[4]),
+P('g13','Tirar a habilitação de moto',CATS[5]),P('g14','Comprar a primeira moto',CATS[5]),
+H('g15','Juntar dinheiro para objetivos futuros',CATS[6],['Conferir o saldo','Um dia sem gastos','Guardar dinheiro'],'weekly',1),
+P('g16','Avaliar (e, se viável, iniciar) pós-graduação EAD em federal',CATS[7])],
+logs:{},ps:{},shop:SHOP(),redeems:[],theme:''}}
+function migrate(d){if(!d||!d.goals||!d.logs)return null;
+ if((d.v||1)<2){d.ps={};const gm={};d.goals.forEach(g=>gm[g.id]=g);for(const dt in d.logs)for(const id in d.logs[dt]){const g=gm[id];d.ps[dt+'|'+id]=g&&g.prio&&g.type=='habit'?1:0}
+  d.redeems=(d.claims||[]).map((c,i)=>({id:'m'+i,rid:'',name:c.text,xp:c.target,at:c.at}));d.shop=SHOP();
+  (d.rewards||[]).filter(r=>!r.claimed).forEach(r=>d.shop.push({id:r.id,icon:'🎁',name:r.text,cost:300,est:'',lvl:1}));d.theme=d.theme||'';d.v=2}
+ if((d.v||1)<3){const ren=(id,on,ol,nn,nl)=>{const g=d.goals.find(x=>x.id==id);if(!g)return;if(g.name==on)g.name=nn;if(g.lv)nl.forEach((t,i)=>{if(g.lv[i]==ol[i])g.lv[i]=t})};
+  ren('g7','Tomar banho diariamente',['Banho rápido','Banho completo','Banho com cuidados extras'],'Cuidado com o corpo',['Realizar a higiene corporal básica','Realizar a rotina completa de higiene corporal','Realizar a rotina de higiene corporal com cuidados extras, como hidratação ou esfoliação']);
+  ren('g6','Skincare diário',['Lavar o rosto','Rotina de skincare (manhã ou noite)','Rotina completa de manhã e à noite'],'Cuidado com o rosto',['Fazer a limpeza facial','Realizar a rotina de skincare pela manhã ou à noite','Realizar as rotinas de skincare da manhã e da noite']);d.v=3}
+ d.ps=d.ps||{};d.shop=d.shop||SHOP();d.redeems=d.redeems||[];d.goals.forEach(g=>{g.steps=g.steps||[];g.cl=g.cl||{f:0,m:0,c:0,d:0};g.lv=g.lv||['','','']});delete d.rewards;delete d.claims;return d}
+let S=null;try{const raw=localStorage.getItem('meu2027');if(raw){let o=null;try{o=JSON.parse(raw)}catch(e){}if(!o||(o.v||1)<3)localStorage.setItem('meu2027_bkp'+(o?o.v||1:'x'),raw);S=migrate(o)}}catch(e){}
+if(!S)S=seed();if(S.theme)document.documentElement.dataset.theme=S.theme;
+try{localStorage.setItem('meu2027',JSON.stringify(S))}catch(e){}
+const save=()=>{try{localStorage.setItem('meu2027',JSON.stringify(S))}catch(e){}};
+const now=new Date(),real=iso(now),today=real<'2027-01-01'?'2027-01-01':real>'2027-12-31'?'2027-12-31':real;
+let tab='ini',sel=today,cm=+today.slice(5,7)-1,cv='mes',ed=null,modal='',mfn=null;
+const hab=()=>S.goals.filter(g=>g.type=='habit'&&!g.arch),pri=()=>S.goals.filter(g=>g.prio&&!g.arch);
+const xp=(d,f)=>{const l=S.logs[d]||{};return Object.keys(l).reduce((s,id)=>s+(!f||f(id,d)?LV[l[id]]||0:0),0)};
+const range=(a,b)=>{const o=[];for(let d=pd(a);iso(d)<=b;d.setDate(d.getDate()+1))o.push(iso(d));return o};
+const wk=d=>{const x=pd(d),o=(x.getDay()+6)%7;x.setDate(x.getDate()-o);const e=new Date(x);e.setDate(e.getDate()+6);return[iso(x),iso(e)]};
+const mo=d=>[d.slice(0,8)+'01',iso(new Date(+d.slice(0,4),+d.slice(5,7),0))];
+const sumX=(a,b,f)=>range(a,b).reduce((s,d)=>s+xp(d,f),0);
+const isP=(id,d)=>!!S.ps[d+'|'+id];
+const totXP=()=>Object.keys(S.logs).reduce((s,d)=>s+xp(d),0);
+const avail=()=>totXP()-S.redeems.reduce((s,x)=>s+x.xp,0);
+
+function prog(g,d){let a,b,n=g.fn||1;if(g.fk=='weekly')[a,b]=wk(d);else if(g.fk=='monthly')[a,b]=mo(d);else a=b=d;
+ const c=range(a,b).filter(x=>(S.logs[x]||{})[g.id]).length;return{c,n,t:g.fk=='weekly'?'nesta semana':g.fk=='monthly'?'neste mês':'neste dia'}}
+const pct=g=>g.steps.length?Math.round(100*g.steps.filter(s=>s.done).length/g.steps.length):0;
+function lv(id,k,d){const l=S.logs[d]||(S.logs[d]={});if(k){l[id]=k;S.ps[d+'|'+id]=G(id)&&G(id).prio?1:0}else{delete l[id];delete S.ps[d+'|'+id]}if(!Object.keys(l).length)delete S.logs[d];save();
+ rend()}
+function win(r){
+ modal=`<div class="ov"><div class="card"><div class="big">Resgate feito!</div><p>${r?'Sua recompensa: <b>'+esc(r.name)+'</b> por '+r.cost+' XP.':''}</p><button class="btn p" onclick="cl()">Fechar</button></div></div>`;
+ for(let i=0;i<26;i++){const e=document.createElement('div');e.className='cf';e.textContent=['🐢','✨','🌿','🌸'][i%4];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3600)}}
+function redeem(id){const r=S.shop.find(x=>x.id==id);if(!r)return;if(avail()<r.cost){modal=`<div class="ov"><div class="card"><p>XP disponível insuficiente. Faltam ${r.cost-avail()} XP.</p><button class="btn p" onclick="cl()">Ok</button></div></div>`;return rend()}S.redeems.push({id:'m'+Date.now(),rid:r.id,name:r.name,xp:r.cost,at:real});save();win(r);rend()}
+const cl=()=>{modal='';rend()};
+function ask(msg,fn){mfn=fn;modal=`<div class="ov"><div class="card"><p>${msg}</p><button class="btn d" onclick="mfn();cl()">Confirmar</button> <button class="btn" onclick="cl()">Cancelar</button></div></div>`;rend()}
+const go=t=>{tab=t;ed=null;shopEd=null;rend();scrollTo(0,0)};
+function card(g,d){const l=S.logs[d]||{},p=prog(g,d),k=l[g.id]||0,fq=g.fk=='daily'?'Todos os dias':g.fn+(g.fn>1?' vezes':' vez')+(g.fk=='weekly'?' por semana':' por mês');
+ return`<div class="card hc"><div class="row"><div class="f"><b>${esc(g.name)}</b><br><span class="tag">${esc(g.cat)}</span><span class="tag">${fq}</span>${g.prio?'<span class="tag s">★ prioritária</span>':''}</div><div class="pg"><b>${p.c}/${p.n}</b><div class="mut">${p.t}</div></div></div><div class="bar"><i style="width:${Math.min(100,100*p.c/p.n)}%"></i></div><div class="lv">${[0,1,2,3].map(i=>`<button class="${k==i?'on'+i:''}" aria-pressed="${k==i}" onclick="lv('${g.id}',${i},'${d}')"><b>${k==i&&i?'✓ ':''}${IC[i]} ${i?NM[i]:'Não feito'}</b>${i?`<span>+${LV[i]} XP</span><em>${esc(g.lv[i-1])||'Sem descrição'}</em>`:'<em>Limpar o registro do dia</em>'}</button>`).join('')}</div></div>`}
+const hrows=(gs,d)=>gs.map(g=>card(g,d)).join('');
+function checklist(d,f){const gs=hab();if(!gs.length)return'<p class="mut">Nenhum hábito cadastrado. Crie um na aba Metas.</p>';
+ const l=S.logs[d]||{},v=f||(()=>1),day=[],fx=[],done=[];
+ gs.filter(v).forEach(g=>{if(g.fk=='daily')day.push(g);else{const p=prog(g,d);(p.c>=p.n&&!l[g.id]?done:fx).push(g)}});
+ const sec=(t,n,a)=>a.length?`<h3>${t}</h3>${n?`<p class="mut">${n}</p>`:''}${hrows(a,d)}`:'';
+ return sec('Programados para o dia','',day)+sec('Atividades flexíveis','Semanais e mensais: registre quando fizer. Sem dias fixos, elas não contam como pendência do dia.',fx)+(done.length?`<details class="card"><summary>Meta da semana ou do mês já cumprida (${done.length}). Registrar de novo é opcional.</summary>${hrows(done,d)}</details>`:'')||'<p class="mut">Nenhum hábito com esses filtros.</p>'}
+function turtle(){return'<svg width="78" height="48" viewBox="0 0 78 48" aria-hidden="true"><path d="M8 36a26 24 0 0152 0z" fill="#5f7f67"/><path d="M20 36l5-14h20l5 14" fill="none" stroke="#e6d5b8" stroke-width="3"/><circle cx="66" cy="28" r="7" fill="#b07a55"/><rect x="18" y="35" width="8" height="8" rx="3" fill="#b07a55"/><rect x="42" y="35" width="8" height="8" rx="3" fill="#b07a55"/></svg>'}
+function ini(){const av=avail(),nr=S.shop.filter(x=>x.cost>av).sort((a,b)=>a.cost-b.cost)[0],w=wk(today),m=mo(today),ps=pri();
+ const nx=S.goals.filter(g=>g.type=='project'&&!g.arch).map(g=>{const s=g.steps.find(s=>!s.done);return s?`<li>${esc(s.t)} <span class="mut">(${esc(g.name.split('(')[0])}${s.due?', até '+fmt(s.due,{day:'2-digit',month:'short'}):''})</span></li>`:''}).join('');
+ return`${real!=today?`<div class="warn">Hoje é ${fmt(real,{day:'numeric',month:'long',year:'numeric'})}. O planejamento de 2027 ${real<today?'começa em 1 de janeiro de 2027':'terminou em 31 de dezembro de 2027'}. Por enquanto você vê o dia ${fmt(today,{day:'numeric',month:'long'})}.</div>`:''}<div class="row"><div class="f"><h1>Olá, Thalyta!</h1><div class="mut">${fmt(today,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}<br>${PH[pd(today).getDate()%PH.length]}</div></div>${turtle()}</div>
+<div class="grid" style="margin:.9rem 0"><div class="card"><div class="mut">XP de hoje</div><div class="big">${xp(today)}</div><div class="mut">${xp(today,isP)} nas prioritárias</div></div>
+<div class="card"><div class="mut">XP disponível na lojinha</div><div class="big">${av}</div><div class="mut">Total conquistado: ${totXP()} XP</div><div class="mut">${nr?'Próxima: '+esc(nr.name)+' (faltam '+(nr.cost-av)+' XP)':'Você já pode resgatar qualquer item!'}</div></div>
+<div class="card"><div class="mut">Semana</div><div class="big">${sumX(w[0],w[1])} XP</div><div class="mut">${range(w[0],w[1]).filter(d=>S.logs[d]).length} dias com registro</div><div class="mut">Mês: ${sumX(m[0],m[1])} XP em ${range(m[0],m[1]).filter(d=>S.logs[d]).length} dias</div></div></div>
+${ps.length?`<div class="card"><h3>Metas prioritárias</h3>${ps.map(g=>{const p=g.type=='project'?pct(g):null,q=prog(g,today);return`<div>${esc(g.name)}<div class="bar"><i style="width:${p??Math.min(100,100*q.c/q.n)}%"></i></div><div class="mut">${p!=null?p+'% das etapas':q.c+'/'+q.n+' '+q.t}</div></div>`}).join('')}</div>`:''}
+<div class="card"><h3>Hábitos de hoje</h3>${checklist(today)}</div>
+<div class="card"><h3>Próximas conquistas</h3>${nx?'<ul>'+nx+'</ul>':'<p class="mut">Adicione etapas aos seus projetos na aba Metas.</p>'}</div>`}
+let fcat='Todas',fpri=false;const fc=c=>{fcat=c;rend()},fp=()=>{fpri=!fpri;rend()};
+function dia(){const gs=hab(),cats=[...new Set(gs.map(g=>g.cat))].sort((a,b)=>(CATS.indexOf(a)+1||99)-(CATS.indexOf(b)+1||99));if(fcat!='Todas'&&!cats.includes(fcat))fcat='Todas';
+ const v=g=>(fcat=='Todas'||g.cat==fcat)&&(!fpri||g.prio),l=S.logs[sel]||{},sc=gs.filter(g=>g.fk=='daily'),dn=sc.filter(g=>l[g.id]).length,fl=gs.filter(g=>g.fk!='daily'&&l[g.id]).length,vis=gs.filter(v).length;
+ return`<h2>Meu dia</h2><div class="card"><div class="row"><button class="btn" onclick="sh(-1)">‹</button><input class="f" type="date" min="2027-01-01" max="2027-12-31" value="${sel}" onchange="if(this.value){sel=this.value;rend()}"><button class="btn" onclick="sh(1)">›</button></div><p class="mut">${fmt(sel,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Dias sem registro valem 0 XP e não têm penalidade.</p>
+<div class="sum"><div><div class="big">${dn} de ${sc.length}</div><div class="mut">Hábitos realizados</div></div><div><div class="big">${xp(sel)} XP</div><div class="mut">XP conquistado</div></div><div><div class="big">${sc.length-dn}</div><div class="mut">Hábitos restantes</div></div></div>${fl?`<p class="mut">Além disso: ${fl} ${fl>1?'atividades flexíveis registradas':'atividade flexível registrada'} neste dia.</p>`:''}<p class="mut">O resumo considera o dia inteiro, com ou sem filtros.</p></div>
+<div class="card"><div class="chips">${['Todas',...cats].map(c=>`<button class="chip ${fcat==c?'on':''}" data-c="${esc(c)}" onclick="fc(this.dataset.c)">${esc(c)}</button>`).join('')}</div><label class="row" style="margin:.5rem 0 .2rem"><input type="checkbox" style="width:auto;margin:0" ${fpri?'checked':''} onchange="fp()"> Somente prioritárias</label><div class="mut">Mostrando ${vis} de ${gs.length} hábitos</div></div>${checklist(sel,v)}`}
+const sh=n=>{const d=pd(sel);d.setDate(d.getDate()+n);const s=iso(d);if(s>='2027-01-01'&&s<='2027-12-31')sel=s;rend()};
+const mx=d=>Math.max(0,...Object.values(S.logs[d]||{}));
+function cal(){let h=`<h2>Calendário 2027</h2><div class="row" style="margin-bottom:.6rem"><button class="btn ${cv=='mes'?'p':''}" onclick="cv='mes';rend()">Mês</button><button class="btn ${cv=='ano'?'p':''}" onclick="cv='ano';rend()">Mapa do ano</button></div>`;
+ const leg='<p class="mut"><span class="tag c1">Good</span><span class="tag c2" style="color:#fff">Great</span><span class="tag c3" style="color:#fff">Amazing</span><span class="tag">Descanso ou sem registro</span></p>';
+ if(cv=='mes'){const f=new Date(2027,cm,1),n=new Date(2027,cm+1,0).getDate(),o=(f.getDay()+6)%7;
+  h+=`<div class="card"><div class="row"><button class="btn" onclick="cm=Math.max(0,cm-1);rend()">‹</button><h3 class="f" style="text-align:center;margin:0">${f.toLocaleDateString('pt-BR',{month:'long'})}</h3><button class="btn" onclick="cm=Math.min(11,cm+1);rend()">›</button></div>${leg}<div class="cal">${['seg','ter','qua','qui','sex','sáb','dom'].map(x=>`<div class="h">${x}</div>`).join('')}${'<div class="e"></div>'.repeat(o)}${Array.from({length:n},(_,i)=>{const d=iso(new Date(2027,cm,i+1));return`<div class="${mx(d)?'c'+mx(d):''} ${d==real?'t':''} ${d==sel?'s':''}" onclick="sel='${d}';tab='dia';rend()">${i+1}<br><small>${xp(d)||''}</small></div>`}).join('')}</div><p class="mut">Toque em um dia para ver e editar os registros. Os números são o XP do dia.</p></div>`}
+ else{const days=range('2027-01-01','2027-12-31'),o=(new Date(2027,0,1).getDay()+6)%7;
+  h+=`<div class="card"><h3>Mapa de constância</h3><div class="heat">${'<i style="background:none"></i>'.repeat(o)}${days.map(d=>{const x=xp(d);return`<i class="${x?x<=10?'h1':x<=30?'h2':'h3':''}" title="${fmt(d,{day:'numeric',month:'short'})}: ${x} XP"></i>`}).join('')}</div><p class="mut">Quanto mais escuro, mais XP no dia. Dias claros são só descanso.</p></div>`}
+ return h}
+function metas(){let h='<h2>Minhas metas</h2>';
+ if(ed){const g=ed;const sl=k=>`<select id="cl_${k}">${['Nenhum','Pouco','Muito'].map((x,i)=>`<option value="${i}" ${g.cl[k]==i?'selected':''}>${x}</option>`).join('')}</select>`;
+  return h+`<div class="card"><h3>${g.isNew?'Nova meta':'Editar meta'}</h3><label>Nome</label><input id="f_n" value="${esc(g.name)}"><label>Categoria</label><select id="f_c">${CATS.map(c=>`<option ${g.cat==c?'selected':''}>${c}</option>`).join('')}</select><label>Tipo</label><select id="f_t" onchange="ed.type=this.value;sv(1)"><option value="habit" ${g.type=='habit'?'selected':''}>Hábito (com XP)</option><option value="project" ${g.type=='project'?'selected':''}>Projeto (etapas, sem XP)</option></select>
+  ${g.type=='habit'?`<div class="row"><div class="f"><label>Frequência</label><select id="f_k">${[['daily','Diária'],['weekly','Semanal'],['monthly','Mensal']].map(([v,t])=>`<option value="${v}" ${g.fk==v?'selected':''}>${t}</option>`).join('')}</select></div><div class="f"><label>Quantas vezes</label><input id="f_fn" type="number" min="1" value="${g.fn||1}"></div></div>${[1,2,3].map(i=>`<label>${IC[i]} ${NM[i]} (+${LV[i]} XP)</label><input id="f_l${i}" value="${esc(g.lv[i-1])}">`).join('')}`:''}
+  <h3>Quanto esta meta pede de você?</h3><div class="row"><div class="f"><label>Energia física</label>${sl('f')}</div><div class="f"><label>Energia mental</label>${sl('m')}</div><div class="f"><label>Energia criativa</label>${sl('c')}</div><div class="f"><label>Dinheiro</label>${sl('d')}</div></div>
+  <button class="btn p" onclick="sv()">Salvar</button> <button class="btn" onclick="ed=null;rend()">Cancelar</button></div>`}
+ const ps=pri(),dn={f:'energia física',m:'energia mental',c:'energia criativa',d:'dinheiro'};
+ for(const k in dn){const a=ps.filter(g=>g.cl[k]==2);if(a.length>1)h+=`<div class="warn">Atenção: ${a.map(g=>esc(g.name.split('(')[0])).join(' e ')} pedem muito de <b>${dn[k]}</b>. Pelo método, vale manter uma e deixar a outra em espera. A escolha continua sendo sua.</div>`}
+ const card=(g,i)=>`<div class="card"><div class="row"><div class="f"><b>${esc(g.name)}</b><br><span class="tag">${esc(g.cat)}</span>${g.type=='habit'?`<span class="tag">${{daily:'diária',weekly:'semanal',monthly:'mensal'}[g.fk]} ×${g.fn}</span>`:'<span class="tag">projeto</span>'}</div>
+ <button class="btn ${g.prio?'p':''}" onclick="tp('${g.id}')" title="Prioridade">★</button><button class="btn" onclick="mv('${g.id}',-1)">↑</button><button class="btn" onclick="mv('${g.id}',1)">↓</button><button class="btn" onclick="ed=JSON.parse(JSON.stringify(S.goals.find(x=>x.id=='${g.id}')));rend()">Editar</button><button class="btn" onclick="ar('${g.id}')">${g.arch?'Reativar':'Arquivar'}</button><button class="btn d" onclick="ask('Excluir esta meta? O XP já conquistado continua no histórico.',()=>dl('${g.id}'))">Excluir</button></div>
+ ${g.type=='habit'?`<div class="mut">○ ${esc(g.lv[0])} · ♡ ${esc(g.lv[1])} · ☆ ${esc(g.lv[2])}</div>`:proj(g)}</div>`;
+ h+=`<button class="btn p" onclick="ed={isNew:1,id:'g'+Date.now(),name:'',cat:CATS[0],type:'habit',lv:['','',''],fk:'daily',fn:1,prio:false,arch:false,cl:{f:0,m:0,c:0,d:0},steps:[],notes:''};rend()">+ Nova meta</button>
+ <p class="mut">★ marca até 3 metas prioritárias do ciclo. As demais ficam em espera, e seus hábitos continuam podendo ser registrados (o XP delas fica separado).</p>
+ <h3>Prioritárias (${ps.length}/3)</h3>${ps.map(card).join('')||'<p class="mut">Nenhuma ainda. Toque em ★ numa meta.</p>'}<h3>Em espera</h3>${S.goals.filter(g=>!g.prio&&!g.arch).map(card).join('')}`;
+ const ar=S.goals.filter(g=>g.arch);if(ar.length)h+=`<h3>Arquivadas</h3>${ar.map(card).join('')}`;return h}
+function proj(g){return`<div class="bar"><i style="width:${pct(g)}%"></i></div><div class="mut">${pct(g)}% das etapas concluídas</div>${g.steps.map((s,i)=>`<div class="row"><input type="checkbox" style="width:auto" ${s.done?'checked':''} onchange="stp('${g.id}',${i})"><span class="f" style="${s.done?'text-decoration:line-through;color:var(--mut)':''}">${esc(s.t)}${s.due?' <span class="mut">até '+fmt(s.due,{day:'2-digit',month:'short',year:'numeric'})+'</span>':''}</span><button class="btn" onclick="ds('${g.id}',${i})">✕</button></div>`).join('')}
+<div class="row"><input class="f" id="ns_${g.id}" placeholder="Nova etapa ou tarefa"><input type="date" id="nd_${g.id}" style="width:auto"><button class="btn" onclick="as('${g.id}')">Adicionar</button></div><textarea rows="2" placeholder="Observações" onchange="no('${g.id}',this.value)">${esc(g.notes)}</textarea>`}
+const G=id=>S.goals.find(g=>g.id==id),up=()=>{save();rend()};
+function tp(id){const g=G(id);if(!g.prio&&pri().length>=3){modal=`<div class="ov"><div class="card"><p>Você já tem 3 metas prioritárias. Tire a estrela de uma delas para escolher outra.</p><button class="btn p" onclick="cl()">Entendi</button></div></div>`;return rend()}g.prio=!g.prio;up()}
+function mv(id,n){const i=S.goals.findIndex(g=>g.id==id),j=i+n;if(j<0||j>=S.goals.length)return;[S.goals[i],S.goals[j]]=[S.goals[j],S.goals[i]];up()}
+const ar=id=>{const g=G(id);g.arch=!g.arch;if(g.arch)g.prio=false;up()};
+function dl(id){S.goals=S.goals.filter(g=>g.id!=id);up()}
+const stp=(id,i)=>{const s=G(id).steps[i];s.done=!s.done;up()},ds=(id,i)=>{G(id).steps.splice(i,1);up()},no=(id,v)=>{G(id).notes=v;save()};
+function as(id){const t=$('#ns_'+id).value.trim();if(!t){$('#ns_'+id).focus();return}G(id).steps.push({t,due:$('#nd_'+id).value||'',done:false});up()}
+function sv(soft){const g=ed,v=i=>($(i)||{}).value;g.name=v('#f_n')||g.name;g.cat=v('#f_c')||g.cat;if(g.type=='habit'&&$('#f_k')){g.fk=v('#f_k');g.fn=Math.max(1,+v('#f_fn')||1);g.lv=[1,2,3].map(i=>v('#f_l'+i)||'')}
+ for(const k of['f','m','c','d'])if($('#cl_'+k))g.cl[k]=+v('#cl_'+k);if(soft)return rend();
+ if(!g.name.trim()){modal=`<div class="ov"><div class="card"><p>Dê um nome à meta antes de salvar.</p><button class="btn p" onclick="cl()">Ok</button></div></div>`;return rend()}
+ if(g.type=='habit'&&g.lv.some(x=>!x.trim())){modal=`<div class="ov"><div class="card"><p>Preencha os três níveis (Good, Great e Amazing).</p><button class="btn p" onclick="cl()">Ok</button></div></div>`;return rend()}
+ const isNew=g.isNew;delete g.isNew;if(isNew)S.goals.push(g);else S.goals[S.goals.findIndex(x=>x.id==g.id)]=g;ed=null;up()}
+function pr(){const t=target(),c=Math.max(0,cyc()),r=S.rewards.filter(x=>!x.claimed);
+ return`<h2>Prêmios</h2><div class="card"><div class="mut">XP acumulado no ciclo</div><div class="big">${c}${t?' / '+t:''}</div><div class="bar"><i style="width:${t?Math.min(100,100*c/t):0}%"></i></div><p class="mut">Alvo: 300 XP por meta prioritária (1 meta: 300, 2: 600, 3: 900). O XP passa de um mês para o outro e o excedente segue para o próximo prêmio. Só contam hábitos de metas prioritárias.</p>${t&&c>=t&&r.length?'<button class="btn p" onclick="claim();">Resgatar: '+esc(r[0].text)+'</button>':''}</div>
+<div class="card"><h3>Lista de recompensas</h3><div class="row"><input class="f" id="nr" placeholder="Ex.: comprar um livro"><button class="btn p" onclick="ar2()">Adicionar</button></div>${r.map((x,i)=>`<div class="row"><span class="f">${i?'':'⭐ próxima: '}${esc(x.text)}</span><button class="btn d" onclick="ask('Excluir esta recompensa?',()=>{S.rewards=S.rewards.filter(y=>y.id!='${x.id}');up()})">Excluir</button></div>`).join('')||'<p class="mut">Cadastre as recompensas que você quer ganhar. Elas são usadas na ordem da lista.</p>'}</div>
+<div class="card"><h3>Histórico</h3>${S.claims.map(c=>`<div>🌿 ${esc(c.text)} <span class="mut">· ${c.target} XP · ${fmt(c.at,{day:'2-digit',month:'short',year:'numeric'})}</span></div>`).join('')||'<p class="mut">Ainda nenhum prêmio resgatado.</p>'}</div>`}
+const ar2=()=>{const t=$('#nr').value.trim();if(!t)return $('#nr').focus();S.rewards.push({id:'r'+Date.now(),text:t,claimed:false});up()};
+function evo(){const M=Array.from({length:12},(_,i)=>{const a=iso(new Date(2027,i,1)),b=iso(new Date(2027,i+1,0));return{i,p:sumX(a,b,isP),o:sumX(a,b,(id,d)=>!isP(id,d)),a,b}}),mxv=Math.max(10,...M.map(m=>m.p+m.o)),all=sumX('2027-01-01','2027-12-31');
+ const pst=S.goals.filter(g=>g.type=='project'&&!g.arch);
+ const days=Object.keys(S.logs).length;
+ return`<h2>Minha evolução</h2><div class="card"><h3>1. Pontuação (XP)</h3><div class="mut">Total do ano: ${all} XP · prioritárias: ${sumX('2027-01-01','2027-12-31',isP)} · demais: ${all-sumX('2027-01-01','2027-12-31',isP)}</div>
+<svg viewBox="0 0 360 140" width="100%" role="img" aria-label="XP por mês">${M.map(m=>{const hp=100*m.p/mxv,ho=100*m.o/mxv,x=8+m.i*29;return`<rect x="${x}" y="${115-ho}" width="22" height="${ho}" rx="4" fill="#c9948c"/><rect x="${x}" y="${115-ho-hp}" width="22" height="${hp}" rx="4" fill="#5f7f67"/><text x="${x+11}" y="132" font-size="9" text-anchor="middle" fill="currentColor">${new Date(2027,m.i,1).toLocaleDateString('pt-BR',{month:'short'}).replace('.','')}</text>`}).join('')}</svg><div class="mut">Verde: metas prioritárias · Rosa: demais hábitos</div></div>
+<div class="card"><h3>2. Frequência dos hábitos</h3><div class="mut">Dias com registro no ano: ${days}</div>${hab().map(g=>{const n=Object.values(S.logs).filter(l=>l[g.id]).length,c=[1,2,3].map(k=>Object.values(S.logs).filter(l=>l[g.id]==k).length);return`<div>${esc(g.name)}<div class="bar r"><i style="width:${Math.min(100,100*n/365)}%"></i></div><div class="mut">${n} dias · Good ${c[0]} · Great ${c[1]} · Amazing ${c[2]}</div></div>`}).join('')}</div>
+<div class="card"><h3>3. Progresso real das metas</h3>${pst.map(g=>`<div>${esc(g.name)}<div class="bar"><i style="width:${pct(g)}%"></i></div><div class="mut">${pct(g)}% · ${g.steps.filter(s=>s.done).length}/${g.steps.length} etapas</div></div>`).join('')||'<p class="mut">Sem projetos ativos.</p>'}<p class="mut">XP, frequência e progresso real são coisas diferentes: fazer o hábito não significa que o marco foi atingido.</p></div>`}
+function dados(){return`<h2>Meus dados</h2><div class="card"><p>Os registros ficam salvos neste navegador, neste aparelho. Não há sincronização entre dispositivos: use o backup para levar seus dados.</p><div class="row"><button class="btn p" onclick="dj()">Exportar backup (JSON)</button><button class="btn" onclick="dc()">Exportar registros (CSV)</button></div><label style="display:block;margin-top:.8rem">Importar backup JSON</label><input type="file" accept=".json,application/json" onchange="im(this)"><div id="er" class="warn" hidden></div><button class="btn d" onclick="ask('Restaurar os dados originais? Todos os seus registros atuais serão apagados.',()=>{S=seed();save();rend()})">Restaurar dados originais</button></div>
+<div class="card"><button class="btn" onclick="th()">Alternar tema claro/escuro</button></div>`}
+const th=()=>{const r=document.documentElement,n=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark'?'light':'dark';r.dataset.theme=n;S.theme=n;save()};
+function dw(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const dj=()=>dw('meu2027-backup.json',JSON.stringify(S,null,1),'application/json');
+function dc(){const rows=['data,meta,categoria,nivel,xp'];Object.keys(S.logs).sort().forEach(d=>{for(const id in S.logs[d]){const g=G(id);if(g)rows.push([d,'"'+g.name.replace(/"/g,'""')+'"',g.cat,NM[S.logs[d][id]],LV[S.logs[d][id]]].join(','))}});dw('meu2027-registros.csv','\ufeff'+rows.join('\n'),'text/csv')}
+function im(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=migrate(JSON.parse(r.result));if(!d)throw 0;ask('Importar este backup? Ele substituirá os dados atuais.',()=>{S=d;if(S.theme)document.documentElement.dataset.theme=S.theme;save();rend()})}catch(e){const b=$('#er');b.hidden=false;b.textContent='Arquivo inválido. Escolha um backup JSON exportado por este aplicativo.'}};r.readAsText(f)}
+let shopEd=null;
+function loja(){const av=avail(),tot=totXP(),n=x=>x.toLocaleString('pt-BR'),L3=['Pequenos mimos','Autocuidado e experiências','Recompensas especiais'];
+ if(shopEd){const r=shopEd;return`<h2>${r.isNew?'Nova recompensa':'Editar recompensa'}</h2><div class="card"><label>Nome</label><input id="s_n" value="${esc(r.name)}"><div class="row"><div class="f"><label>Ícone (emoji)</label><input id="s_i" value="${esc(r.icon)}"></div><div class="f"><label>Custo em XP</label><input id="s_c" type="number" min="1" value="${r.cost||''}"></div></div><label>Gasto estimado (opcional)</label><input id="s_e" value="${esc(r.est)}"><label>Nível</label><select id="s_l">${L3.map((x,i)=>`<option value="${i+1}" ${r.lvl==i+1?'selected':''}>${x}</option>`).join('')}</select><div id="se" class="warn" hidden></div><button class="btn p" onclick="ssv()">Salvar</button> <button class="btn" onclick="shopEd=null;rend()">Cancelar</button></div>`}
+ const it=r=>{const f=r.cost-av;return`<div class="hab"><div class="row"><span style="font-size:1.5rem">${esc(r.icon)}</span><div class="f"><b>${esc(r.name)}</b><div class="mut">${n(r.cost)} XP${r.est?' · gasto estimado '+esc(r.est):''}</div></div><button class="btn ${f<=0?'p':''}" ${f>0?'disabled':''} onclick="redeem('${r.id}')">Resgatar</button></div>${f>0?`<div class="bar"><i style="width:${Math.min(100,100*av/r.cost)}%"></i></div><div class="mut">Faltam ${n(f)} XP</div>`:'<div class="mut">Você já pode resgatar!</div>'}<div class="row"><button class="btn" onclick="shopEd=JSON.parse(JSON.stringify(S.shop.find(x=>x.id=='${r.id}')));rend()">Editar</button><button class="btn d" onclick="ask('Excluir esta recompensa da lojinha? O histórico de resgates é mantido.',()=>{S.shop=S.shop.filter(x=>x.id!='${r.id}');up()})">Excluir</button></div></div>`};
+ return`<h2>Lojinha de recompensas</h2><div class="grid" style="margin-bottom:.9rem"><div class="card"><div class="mut">XP total conquistado</div><div class="big">${n(tot)}</div><div class="mut">Histórico: nunca diminui.</div></div><div class="card"><div class="mut">XP disponível</div><div class="big">${n(av)}</div><div class="mut">${n(tot-av)} XP já usados em resgates</div></div></div><button class="btn p" onclick="shopEd={isNew:1,id:'s'+Date.now(),icon:'🎁',name:'',cost:0,est:'',lvl:1};rend()">+ Nova recompensa</button><p class="mut">Os valores em reais são só estimativas para planejamento, não preços pesquisados. Apenas os resgates descontam do XP disponível. Você pode resgatar a mesma recompensa mais de uma vez.</p>${L3.map((t,i)=>{const L=S.shop.filter(r=>(r.lvl||1)==i+1).sort((a,b)=>a.cost-b.cost);return L.length?`<div class="card"><h3>${t}</h3>${L.map(it).join('')}</div>`:''}).join('')||'<p class="mut">A lojinha está vazia. Adicione uma recompensa.</p>'}<div class="card"><h3>Histórico de resgates</h3>${S.redeems.slice().reverse().map(x=>`<div>🌿 ${esc(x.name)} <span class="mut">· ${n(x.xp)} XP · ${fmt(x.at,{day:'2-digit',month:'short',year:'numeric'})}</span></div>`).join('')||'<p class="mut">Nenhum resgate ainda.</p>'}</div>`}
+function ssv(){const r=shopEd,v=i=>$(i).value.trim(),c=Math.round(+v('#s_c'));if(!v('#s_n')||!(c>0)){const e=$('#se');e.hidden=false;e.textContent='Informe um nome e um custo em XP maior que zero.';return}
+ r.name=v('#s_n');r.icon=v('#s_i')||'🎁';r.cost=c;r.est=v('#s_e');r.lvl=+$('#s_l').value;const nw=r.isNew;delete r.isNew;if(nw)S.shop.push(r);else S.shop[S.shop.findIndex(x=>x.id==r.id)]=r;shopEd=null;up()}
+const TABS=[['ini','🐢','Início',ini],['dia','☀️','Meu dia',dia],['cal','📅','Calendário',cal],['metas','🎯','Metas',metas],['pr','🎁','Lojinha',loja],['evo','📈','Evolução',evo],['dados','💾','Dados',dados]];
+function rend(){const t=TABS.find(x=>x[0]==tab);$('#app').innerHTML=t[3]();$('#modal').innerHTML=modal;$('#nav').innerHTML=TABS.map(x=>`<button class="${x[0]==tab?'on':''}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('')}
+rend();
+</script></body></html>
