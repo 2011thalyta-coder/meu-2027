@@ -99,8 +99,24 @@ function migrate(d){if(!d||!d.goals||!d.logs)return null;
   ren('g7','Tomar banho diariamente',['Banho rápido','Banho completo','Banho com cuidados extras'],'Cuidado com o corpo',['Realizar a higiene corporal básica','Realizar a rotina completa de higiene corporal','Realizar a rotina de higiene corporal com cuidados extras, como hidratação ou esfoliação']);
   ren('g6','Skincare diário',['Lavar o rosto','Rotina de skincare (manhã ou noite)','Rotina completa de manhã e à noite'],'Cuidado com o rosto',['Fazer a limpeza facial','Realizar a rotina de skincare pela manhã ou à noite','Realizar as rotinas de skincare da manhã e da noite']);d.v=3}
  d.ps=d.ps||{};d.shop=d.shop||SHOP();d.redeems=d.redeems||[];d.goals.forEach(g=>{g.steps=g.steps||[];g.cl=g.cl||{f:0,m:0,c:0,d:0};g.lv=g.lv||['','','']});delete d.rewards;delete d.claims;return d}
-let S=null;try{const raw=localStorage.getItem('meu2027');if(raw){let o=null;try{o=JSON.parse(raw)}catch(e){}if(!o||(o.v||1)<3)localStorage.setItem('meu2027_bkp'+(o?o.v||1:'x'),raw);S=migrate(o)}}catch(e){}
-if(!S)S=seed();if(S.theme)document.documentElement.dataset.theme=S.theme;try{localStorage.setItem('meu2027',JSON.stringify(S))}catch(e){}
+  function plan2027Upgrade(d){
+    if((d.plan2027Version||0)>=1)return d;
+    const get=id=>d.goals.find(g=>g.id===id);
+    const ensureStep=(g,t,due)=>{if(g&&!g.steps.some(x=>x.t===t))g.steps.push({t,due,done:false})};
+    const moto=get('g13');ensureStep(moto,'Consultar requisitos e custos da adição de categoria A no Detran-RJ','2027-01-16');ensureStep(moto,'Iniciar aulas práticas da categoria A','2027-03-31');ensureStep(moto,'Concluir habilitação e ganhar prática com segurança','2027-06-30');
+    const compra=get('g14');ensureStep(compra,'Comparar scooters automáticas zero km, ABS, seguro e equipamentos','2027-08-31');ensureStep(compra,'Decidir compra à vista somente se preservar reserva de emergência','2027-11-30');
+    const pos=get('g16');ensureStep(pos,'Monitorar editais públicos, gratuitos e EAD semanalmente','2027-01-11');ensureStep(pos,'Conferir requisitos, polos, taxas e prazos antes de cada inscrição','2027-06-30');
+    const eu=get('g11');ensureStep(eu,'Viagem à Europa: saída 17/01 à noite e retorno 09/02 pela manhã','2027-02-09');
+    const bol=get('g12');if(bol&&bol.name==='Viagem à Bolívia (dezembro de 2027)')bol.name='Viagem de dezembro: Bolívia ou Salvador (decisão em aberto)';ensureStep(bol,'Comparar custos de Bolívia e Salvador e decidir destino','2027-09-30');
+    const acad=get('g3');if(acad&&acad.name==='Academia 3 vezes por semana'){acad.name='Academia: 2x/semana inicialmente, evoluir para 3x';acad.fn=2}
+    const esp=get('g10');if(esp&&esp.fk==='daily'){esp.fk='weekly';esp.fn=2}
+    if(!d.goals.some(g=>g.id==='mp27editais'))d.goals.push(H('mp27editais','Pesquisar editais de pós pública gratuita EAD','Educação',['Consultar portais e editais','Registrar oportunidades e prazos','Verificar elegibilidade e candidatar-se quando possível'],'weekly',1));
+    if(!d.goals.some(g=>g.id==='mp27oracao'))d.goals.push(H('mp27oracao','Orar diariamente','Leitura',['Fazer uma oração breve','Reservar um momento tranquilo','Orar e refletir com atenção'],'daily',1));
+    if(!d.goals.some(g=>g.id==='mp27semana'))d.goals.push(H('mp27semana','Planejar a semana aos domingos','Conquistas pessoais',['Conferir compromissos','Escolher looks e 3 prioridades','Revisar compromissos, roupas e prioridades'],'weekly',1));
+    d.plan2027Version=1;return d;
+  }
+let S=null;try{const raw=localStorage.getItem('meu2027');if(raw){let o=null;try{o=JSON.parse(raw)}catch(e){}if(!o||(o.v||1)<3)localStorage.setItem('meu2027_bkp'+(o?o.v||1:'x'),raw);S=migrate(o);if(S)S=plan2027Upgrade(S)}}catch(e){}
+if(!S)S=plan2027Upgrade(seed());if(S.theme)document.documentElement.dataset.theme=S.theme;try{localStorage.setItem('meu2027',JSON.stringify(S))}catch(e){}
 const save=()=>{try{localStorage.setItem('meu2027',JSON.stringify(S))}catch(e){}};
 const now=new Date(),real=iso(now),today=real<'2027-01-01'?'2027-01-01':real>'2027-12-31'?'2027-12-31':real;
 let tab='ini',sel=today,cm=+today.slice(5,7)-1,cv='mes',ed=null,modal='',mfn=null;
@@ -226,7 +242,20 @@ function loja(){const av=avail(),tot=totXP(),n=x=>x.toLocaleString('pt-BR'),L3=[
  return`<h2>Lojinha de recompensas</h2><div class="grid" style="margin-bottom:.9rem"><div class="card"><div class="mut">XP total conquistado</div><div class="big">${n(tot)}</div><div class="mut">Histórico: nunca diminui.</div></div><div class="card"><div class="mut">XP disponível</div><div class="big">${n(av)}</div><div class="mut">${n(tot-av)} XP já usados em resgates</div></div></div><button class="btn p" onclick="shopEd={isNew:1,id:'s'+Date.now(),icon:'🎁',name:'',cost:0,est:'',lvl:1};rend()">+ Nova recompensa</button><p class="mut">Os valores em reais são só estimativas para planejamento, não preços pesquisados. Apenas os resgates descontam do XP disponível. Você pode resgatar a mesma recompensa mais de uma vez.</p>${L3.map((t,i)=>{const L=S.shop.filter(r=>(r.lvl||1)==i+1).sort((a,b)=>a.cost-b.cost);return L.length?`<div class="card"><h3>${t}</h3>${L.map(it).join('')}</div>`:''}).join('')||'<p class="mut">A lojinha está vazia. Adicione uma recompensa.</p>'}<div class="card"><h3>Histórico de resgates</h3>${S.redeems.slice().reverse().map(x=>`<div>🌿 ${esc(x.name)} <span class="mut">· ${n(x.xp)} XP · ${fmt(x.at,{day:'2-digit',month:'short',year:'numeric'})}</span></div>`).join('')||'<p class="mut">Nenhum resgate ainda.</p>'}</div>`}
 function ssv(){const r=shopEd,v=i=>$(i).value.trim(),c=Math.round(+v('#s_c'));if(!v('#s_n')||!(c>0)){const e=$('#se');e.hidden=false;e.textContent='Informe um nome e um custo em XP maior que zero.';return}
  r.name=v('#s_n');r.icon=v('#s_i')||'🎁';r.cost=c;r.est=v('#s_e');r.lvl=+$('#s_l').value;const nw=r.isNew;delete r.isNew;if(nw)S.shop.push(r);else S.shop[S.shop.findIndex(x=>x.id==r.id)]=r;shopEd=null;up()}
-const TABS=[['ini','🐢','Início',ini],['dia','☀️','Meu dia',dia],['cal','📅','Calendário',cal],['metas','🎯','Metas',metas],['pr','🎁','Lojinha',loja],['evo','📈','Evolução',evo],['dados','💾','Dados',dados],['fin','💰','Finanças',()=>'' ]];
+  function plano2027(){
+    const months=[
+    ['Janeiro','Europa, fé e pesquisar habilitação'],['Fevereiro','Retomar sono, academia 2x e organização'],['Março','Avançar na CNH A, sono e roupas'],
+    ['Abril','Treinos 3x, habilitação e editais'],['Maio','Dados, constância e looks de trabalho'],['Junho','Revisão semestral, CNH e candidaturas'],
+    ['Julho','Comparar Bolívia/Salvador e pesquisar scooters'],['Agosto','Estudos, orçamento da moto e patrimônio'],['Setembro','Decidir sobre moto e viagem'],
+    ['Outubro','Preparar viagem e rever finanças'],['Novembro','Organizar dezembro e preservar descanso'],['Dezembro','Viajar se viável, celebrar e planejar 2028']];
+    const q=[['JAN–MAR','Foundation Era','Viagem, descanso, fé e habilitação'],['ABR–JUN','Growth Era','Treinos, CNH, estudos e finanças'],['JUL–SET','Evolution Era','Decisões da moto e da viagem'],['OUT–DEZ','Becoming Era','Consolidar e celebrar']];
+    return `<h2>🦢 Meu Master Plan 2027</h2><div class="card"><h3>Fé, cuidado e constância</h3><p>Becoming Her, one day at a time. Planejamento macro de referência. As metas mensais podem mudar na revisão.</p><p class="mut">O Excel reúne a visão anual e financeira; este app registra sua execução. Não há sincronização automática entre os dois.</p></div>
+    <div class="card"><h3>Planejamento trimestral</h3>${q.map(x=>`<div class="hab"><b>${x[0]} · ${x[1]}</b><div class="mut">${x[2]}</div></div>`).join('')}</div>
+    <div class="card"><h3>Metas mensais</h3>${months.map((x,i)=>`<div class="hab"><b>${String(i+1).padStart(2,'0')} · ${x[0]}</b><div class="mut">${x[1]}</div></div>`).join('')}</div>
+    <div class="card"><h3>Semana-modelo</h3><p>Seg ION · Ter home office + academia · Qua Jardim Botânico · Qui ION · Sex home office + academia · Sáb academia/organização · Dom igreja e planejamento.</p><p class="mut">Exceção de retorno: 10 a 12/02, considerar três presenciais consecutivos, se confirmado. De 17/01 a 09/02: viagem, sem cobrança de academia.</p></div>
+    <div class="card"><h3>Revisão mensal</h3><p>No último domingo, abra <b>Evolução</b> e registre: conquistas, fé, constância, dificuldades, gastos e três prioridades do mês seguinte.</p><button class="btn p" onclick="go('evo')">Abrir revisão</button></div>`;
+  }
+const TABS=[['ini','🐢','Início',ini],['dia','☀️','Meu dia',dia],['cal','📅','Calendário',cal],['metas','🎯','Metas',metas],['plano','🦢','Plano',plano2027],['pr','🎁','Lojinha',loja],['evo','📈','Evolução',evo],['dados','💾','Dados',dados],['fin','💰','Finanças',()=>'' ]];
 function rend(){const t=TABS.find(x=>x[0]==tab);const f=tab==='fin';$('#app').hidden=f;document.getElementById('financePanel').hidden=!f;if(!f)$('#app').innerHTML=t[3]();$('#modal').innerHTML=modal;$('#nav').innerHTML=TABS.map(x=>`<button class="${x[0]==tab?'on':''}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('')}
 rend();
 </script><script>if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script><script>(function(){
