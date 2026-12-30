@@ -210,6 +210,45 @@ nav button b svg{width:22px;height:22px;display:block;margin:0 auto}
 .bingo-grid .bingo-cell{font-size:clamp(9px,2.8vw,12px);min-height:104px;padding-left:1px;padding-right:1px}
 .bingo-grid .bingo-cell span{hyphens:manual;-webkit-hyphens:manual}
 }
+/* Viagens v2 */
+.tr-bd{display:inline-block;padding:.1rem .6rem;border-radius:20px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.tr-bd.ok{background:#BFEBDD;color:#0F5A45}.tr-bd.warn{background:#FFE680;color:#5A3A00}
+.tr-sel{margin:0;padding:.3rem .55rem;border-radius:12px;font-weight:700;width:auto;max-width:100%;border:2px solid transparent}
+.tr-sel.ok,.tr-sel.sim{background:#BFEBDD;color:#0F5A45}.tr-sel.ask,.tr-sel.nao{background:#FFE680;color:#5A3A00}.tr-sel.sent{background:#FFD0E6;color:#6B1B44}.tr-sel.no{background:#FFC2C0;color:#7A1812}.tr-sel.na{background:var(--line);color:var(--ink)}
+.tr-det,.tr-leg,.tr-pass{border:2px solid var(--line);border-radius:18px;background:var(--card);margin:.5rem 0}
+.tr-det>summary{cursor:pointer;list-style:none;padding:.7rem .8rem;display:flex;gap:.2rem .6rem;align-items:center;flex-wrap:wrap}.tr-det>summary::-webkit-details-marker,.tr-edit>summary::-webkit-details-marker{display:none}
+.tr-det>summary b{font-size:1.02rem}.tr-det>summary .tr-bd{margin-left:auto}
+.tr-det[open]>summary{border-bottom:1px dashed var(--line)}.tr-dbody{padding:.2rem .8rem .8rem}
+.tr-cf{background:var(--p2);border-radius:14px;padding:.55rem .7rem;margin:.4rem 0}.tr-cf p{margin:.1rem 0 .5rem}.tr-cf.done{opacity:.75}.tr-cf .row{gap:.5rem}
+.tr-miss{color:#B3261E;font-weight:700}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tr-miss{color:#FF9A8F}}:root[data-theme="dark"] .tr-miss{color:#FF9A8F}
+.tr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem .6rem;align-items:end}.tr-grid>div{min-width:0}.tr-grid .tr-full{grid-column:1/-1}.tr-grid input,.tr-grid select,.tr-grid textarea{min-width:0;max-width:100%}.tr-grid label{display:block;overflow-wrap:anywhere}
+.tr-leg{padding:.6rem .7rem}.tr-leg.sim{background:var(--p3)}.tr-leg.nao{background:var(--p2)}.tr-leg.na{opacity:.8}
+.tr-lhead{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.tr-lhead .f{flex:1 1 150px;min-width:0}.tr-lhead select{margin-left:auto}
+.tr-ldt{display:flex;flex-direction:column;align-items:center;min-width:46px;border-radius:12px;background:var(--card);padding:.25rem .3rem}.tr-ldt b{font:1.15rem 'Caveat Brush',cursive;color:var(--sage2);line-height:1}.tr-ldt span{font-size:.72rem;font-weight:700;color:var(--mut)}
+.tr-lnote{margin-top:.3rem}.tr-edit{margin-top:.4rem}.tr-edit>summary{cursor:pointer;list-style:none;font-weight:700;color:var(--sage2);padding:.3rem 0}
+.tr-pass{padding:.55rem .7rem}.tr-phead{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.3rem}.tr-pass textarea{margin:0}
+.tr-prow{display:flex;align-items:center;gap:.5rem;margin:.3rem 0}.tr-prow input{margin:0;width:auto}
+.tr-buy{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.45rem 0;border-top:1px dashed var(--line)}.tr-buy:first-of-type{border-top:0}.tr-buy .f{flex:1 1 160px;min-width:0}
+/* Viagens */
+.tr-chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:.1rem 0 .7rem}
+.tr-hero{background:var(--p2)}
+.tr-count{display:flex;align-items:center;gap:.9rem}.tr-count .big{font-size:3.4rem;color:var(--sage2);min-width:2ch;text-align:center}.tr-count .f{min-width:0}.tr-count b{display:block}
+.tr-day{display:grid;grid-template-columns:48px 1fr;gap:.6rem;border:2px solid var(--line);border-radius:18px;padding:.55rem .6rem;margin:.5rem 0;background:var(--card)}
+.tr-day.now{border-color:var(--sage2);box-shadow:0 3px 0 var(--sage2)}
+.tr-date{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;background:var(--p1);padding:.3rem 0}
+.tr-date b{font:1.5rem 'Caveat Brush',cursive;color:var(--sage2);line-height:1}.tr-date span{font-size:.72rem;font-weight:700;color:var(--mut);text-transform:uppercase}
+.tr-body{min-width:0}.tr-top{margin-bottom:.3rem}.tr-body textarea{margin:0}
+.tr-city{margin:0;padding:.15rem .6rem;border-radius:20px;border:0;font-weight:800;font-size:.82rem;color:#3A1630;background:var(--sand);min-width:0;max-width:100%}
+.tr-city.k0{background:#E4D0F2}.tr-city.k1{background:#DCEEA8}.tr-city.k2{background:#FFC2E0}.tr-city.k3{background:#BFEBDD}.tr-city.k4{background:#FFC999}.tr-city.k5{background:#FFE680}.tr-city.k6{background:#FFB8A3}.tr-city.k7{background:#F6A9C6}
+.tr-ok{display:flex;align-items:center;gap:.4rem;margin:.35rem 0 0;font-size:.8rem;white-space:nowrap}.tr-ok input{width:18px;height:18px;margin:0;accent-color:var(--sage2)}
+.tr-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;text-align:center;margin:.4rem 0}.tr-sum .big{font-size:1.25rem;overflow-wrap:anywhere}
+.tr-neg{color:#B3261E}.tr-late{color:#B3261E;font-weight:700;font-size:.8rem}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tr-neg,:root:not([data-theme="light"]) .tr-late{color:#FF9A8F}}
+:root[data-theme="dark"] .tr-neg,:root[data-theme="dark"] .tr-late{color:#FF9A8F}
+.tr-fhead{align-items:center;flex-wrap:nowrap}.tr-fhead h3{margin:0;min-width:0}
+.tr-form{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .6rem;align-items:end}.tr-form .tr-full{grid-column:1/-1}.tr-form input{min-width:0}
+.tr-lrow{display:flex;align-items:center;gap:.5rem;padding:.35rem 0;border-top:1px dashed var(--line)}.tr-lrow:first-of-type{border-top:0}.tr-lrow .f{min-width:0;overflow-wrap:anywhere}.tr-lrow b{flex:0 0 auto}
 /* Plano v2 */
 .pl-from{display:block;width:100%;text-align:left;background:transparent;border:0;padding:.1rem 0 .3rem;font-size:.85rem;font-weight:700;color:var(--sage2);cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
 .pl-mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.3rem 0 .45rem}
@@ -608,6 +647,350 @@ function bingo(){let n=bingoCount();return `<h2>Bingo Literário 2027</h2><div c
 function bingoEdit(i){const item=bingoData()[i]||{title:'',done:false};modal=`<div class="ov"><div class="card"><h3>${esc(BINGO_CATS[i])}</h3><label>Livro utilizado</label><input id="bingoTitle" maxlength="180" value="${esc(item.title||'')}" placeholder="Título do livro"><label style="display:block;margin:1rem 0"><input type="checkbox" id="bingoCheck" ${item.done?'checked':''}> Categoria concluída</label><div class="row"><button class="btn p" onclick="bingoSave(${i})">Salvar</button><button class="btn" onclick="cl()">Cancelar</button></div></div></div>`;rend()}
 function bingoSave(i){let title=document.getElementById('bingoTitle').value.trim(),done=document.getElementById('bingoCheck').checked;if(done&&!title){alert('Informe o livro antes de concluir.');return}bingoData()[i]={title,done};save();cl()}
 
+/* ===== Viagens v2: hospedagens, transportes e conferência ===== */
+const TR_CF=[['ask','A perguntar'],['sent','Mensagem enviada'],['ok','Confirmado'],['no','Não aceita (plano B)']],
+ TR_PU=[['nao','Falta comprar'],['sim','Comprado'],['na','Não precisa']],
+ TR_BK=[['sim','Reservado'],['nao','Falta reservar']],
+ TR_MODE=[['voo','Voo'],['onibus','Ônibus'],['trem','Trem'],['outro','Outro']],
+ TR_LANG=[['en','English'],['pt','Português']];
+let trOpen={};
+const trTg=(id,o)=>{trOpen[id]=!!o};
+const trNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const trDtm=(d,t)=>{if(!d)return null;const p=String(d).split('-').map(Number);if(p.length<3||p.some(isNaN))return null;let h=0,m=0;if(t){const q=String(t).split(':').map(Number);if(q.length<2||q.some(isNaN))return null;h=q[0];m=q[1]}return Date.UTC(p[0],p[1]-1,p[2])/60000+h*60+m};
+const trHm=m=>{m=Math.round(Math.abs(m));const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?String(r).padStart(2,'0'):''):r+' min'};
+const trClk=m=>{const x=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+const trIso=ms=>new Date(ms*60000).toISOString().slice(0,10);
+const trAdd1=d=>new Date(Date.parse(d+'T00:00:00Z')+864e5).toISOString().slice(0,10);
+const trDS=d=>d?trDm(d):'--/--';
+const trOpts=(arr,cur)=>arr.map(a=>`<option value="${a[0]}"${a[0]==cur?' selected':''}>${a[1]}</option>`).join('');
+const trCmp=(a,b)=>{const x=(a.dd||'9')+(a.dt||''),y=(b.dd||'9')+(b.dt||'');return x<y?-1:x>y?1:0};
+const trSCmp=(a,b)=>{const x=(a.ci.d||'9')+(a.ci.t||''),y=(b.ci.d||'9')+(b.ci.t||'');return x<y?-1:x>y?1:0};
+const trLegName=l=>`${trDS(l.dd)} ${l.dt||'--:--'} · ${l.from||'?'} → ${l.to||'?'}`;
+function trFix(T){T.stays.forEach(s=>{s.ci=s.ci||{d:'',t:''};s.co=s.co||{d:'',t:''};s.xin=+s.xin||0;s.xout=+s.xout||0});T.legs.forEach(l=>{l.mode=l.mode||'outro';l.st=l.st||'nao'});T.passes.forEach(p=>{p.st=p.st||'nao'})}
+function trSeedLogi(){
+ const ids={},lg=(k,mode,from,to,dd,dt,ad,at,co,code,st,note)=>{const o={id:trId(),mode,from,to,dd,dt,ad,at,co,code,st,note};ids[k]=o.id;return o};
+ const legs=[
+  lg('rjsp','onibus','Rio de Janeiro','São Paulo','2027-01-17','23:00','2027-01-18','07:00','','','nao','Horários da sua planilha. Confirme ao comprar.'),
+  lg('grulis','voo','São Paulo (GRU)','Lisboa','2027-01-18','18:05','2027-01-19','19:35','TAAG DT 748','ALRT8E','sim','Chegada 19:35 no Wanderlog de 27/12 (era 20:35 na versão de 06/12). Confirme na passagem.'),
+  lg('lisory','voo','Lisboa','Paris (Orly)','2027-01-20','11:00','2027-01-20','14:30','TAP TP 434','BUXOEF','sim',''),
+  lg('aero','onibus','Paris (Porte Maillot)','Beauvais (aeroporto)','2027-01-23','10:00','2027-01-23','11:15','Aérobus Paris-Beauvais','N6KW96','sim','€ 9,90'),
+  lg('bvacph','voo','Beauvais (BVA)','Copenhague','2027-01-23','13:30','2027-01-23','15:20','Ryanair FR 7981','AV2Z4S','sim',''),
+  lg('cphham','onibus','Copenhague','Hamburgo','2027-01-24','16:00','2027-01-24','21:55','FlixBus','3417505079','sim','Baldeação em Hamburgo.'),
+  lg('hamprg','onibus','Hamburgo','Praga','2027-01-24','23:00','2027-01-25','08:00','FlixBus','3417505079','sim','Segundo trecho da mesma reserva.'),
+  lg('prgbud','onibus','Praga','Budapeste','2027-01-26','23:59','2027-01-27','06:25','FlixBus','3417507031','sim',''),
+  lg('budsaw','voo','Budapeste','Istambul (SAW)','2027-01-28','14:35','2027-01-28','18:50','AJet VF 110','4Z1K2N','sim',''),
+  lg('istden','onibus','Istambul','Denizli (Pamukkale)','2027-01-30','22:20','2027-01-31','08:15','FlixBus','','nao','A venda ainda não abriu. Horários da sua planilha; confirme.'),
+  lg('denist','onibus','Denizli (Pamukkale)','Istambul','2027-01-31','23:00','2027-02-01','09:00','FlixBus','','nao','Confirmar horário e empresa.'),
+  lg('istath','voo','Istambul (IST)','Atenas','2027-02-02','10:30','2027-02-02','10:55','Sky Express GQ 671','QMG2DJ','sim',''),
+  lg('athlhr','voo','Atenas','Londres (Heathrow)','2027-02-05','16:00','2027-02-05','17:55','Aegean A3 3604','8NCWQA','sim',''),
+  lg('stnlis','voo','Londres (STN)','Lisboa','2027-02-06','20:55','2027-02-06','23:45','Ryanair FR 1080','A2LD9M','sim',''),
+  lg('lisgru','voo','Lisboa','São Paulo (GRU)','2027-02-07','22:35','2027-02-08','15:05','TAAG DT 653','ALRT8E','sim','Conexão em Luanda. Saída 22:35 no Wanderlog de 27/12 (era 23:00 na versão de 06/12). Confirme na passagem.'),
+  lg('sprj','onibus','São Paulo','Rio de Janeiro','2027-02-08','','2027-02-09','','','','nao','Horário a definir. Ônibus noturno, chegada em 09/02 pela manhã.')];
+ const sy=(city,name,cd,ct,od,ot,code,inK,outK,xin,xout,lang,note)=>({id:trId(),city,name,ci:{d:cd,t:ct},co:{d:od,t:ot},code,inLeg:inK?ids[inK]:'',outLeg:outK?ids[outK]:'',xin,xout,lang,booked:'sim',note:note||'',stIn:'ask',stOut:'ask',lateSt:'ask'});
+ const stays=[
+  sy('Lisboa','Airbnb · R. Maria do Rosário Patacão 17','2027-01-19','14:00','2027-01-20','11:00','HMJK4KBWK9','grulis','lisory',133,150,'pt','Você pretende sair do aeroporto às 21:35 e chegar ao Airbnb por volta das 21:48.'),
+  sy('Paris','ibis budget Paris Porte de Montmartre','2027-01-20','14:30','2027-01-23','12:00','1207314932500294','lisory','aero',130,50,'en',''),
+  sy('Copenhague','Generator Copenhagen','2027-01-23','15:00','2027-01-24','10:00','','bvacph','cphham',21,60,'en',''),
+  sy('Praga','Safestay Prague Charles Bridge','2027-01-25','15:00','2027-01-26','11:00','6534340893','hamprg','prgbud',15,209,'en',''),
+  sy('Budapeste','Flow Spaces','2027-01-27','15:00','2027-01-28','11:00','6868063958','prgbud','budsaw',15,245,'en',''),
+  sy('Istambul','Stylish Hotel (Old City)','2027-01-28','14:00','2027-01-30','11:00','5630100717','budsaw','istden',93,320,'en','Você pretende sair às 17:00 e esperar na rodoviária Esenler.'),
+  sy('Istambul','Galata Istanbul Hotel','2027-02-01','14:00','2027-02-02','11:30','5509335525','denist','istath',60,240,'en','No Wanderlog você espera chegar às 10h e ter check-in antecipado. Confirmar.'),
+  sy('Atenas','Romvis 16 (The Monumental House)','2027-02-02','15:00','2027-02-05','12:00','HMCHWBDM2H','istath','athlhr',125,205,'en','No Wanderlog: chegar ao Airbnb por volta das 13h e sair às 12:35 no dia 05/02.'),
+  sy('Londres','Hostelle London (só para mulheres)','2027-02-05','','2027-02-06','','6531633074','athlhr','stnlis',60,235,'en','Faltam o horário de check-in e o de check-out. Você pretende sair às 17:00 com as malas.'),
+  sy('Lisboa','Airbnb · R. Maria do Rosário Patacão 17','2027-02-06','14:00','2027-02-07','11:00','HMWW38FR3B','stnlis','lisgru',73,215,'pt','Você pretende voltar às 19:00 para pegar as malas.')];
+ const pa=(city,t,d,note)=>({id:trId(),city,t,d,st:'nao',note:note||''});
+ const passes=[
+  pa('Paris','Passe semanal de transporte','2027-01-20','No Wanderlog: já no celular antes de sair de Orly. € 32,40 na planilha.'),
+  pa('Copenhague','Passagem avulsa do aeroporto ao hostel','2027-01-23',''),
+  pa('Copenhague','Passe de 24h','2027-01-24','Você anotou o barco 991 às 10:15. Confirme se o passe cobre.'),
+  pa('Praga','Passe de 48h (ou 2 × 24h)','2027-01-25','Planilha: 280 CZK, comprar 2 × 24h.'),
+  pa('Budapeste','2 passes de 24h (por app)','2027-01-27',''),
+  pa('Istambul','Cartão İstanbulkart','2027-01-28',''),
+  pa('Atenas','Passe urbano de 5 dias + ônibus X95 (chegada e saída)','2027-02-02','€ 8,20 + € 11 = € 19,20 na sua nota.'),
+  pa('Lisboa','Passe de 24h (só metrô e ônibus)','2027-02-07','Cobre o elevador da Bica.'),
+  pa('Londres','Transporte local','2027-02-05','A definir.')];
+ return{legs,stays,passes}}
+function trSeed(){const T=trSeed0(),L=trSeedLogi();T.v=3;T.legs=L.legs;T.stays=L.stays;T.passes=L.passes;return T}
+
+/* migração: Wanderlog de 27/12. Só muda valores que ainda são os da semente anterior. */
+function trMig3(T){
+ const LG=(f,t,d)=>T.legs.find(l=>l.from===f&&l.to===t&&l.dd===d),SY=(c,d)=>T.stays.find(s=>s.city===c&&s.ci.d===d);
+ const g=LG('São Paulo (GRU)','Lisboa','2027-01-18');if(g&&g.at==='20:35'){g.at='19:35';if(!g.note)g.note='Chegada 19:35 no Wanderlog de 27/12 (era 20:35 na versão de 06/12). Confirme na passagem.'}
+ const lg=LG('Lisboa','São Paulo (GRU)','2027-02-07');if(lg&&lg.dt==='23:00'){lg.dt='22:35';lg.note='Conexão em Luanda. Saída 22:35 no Wanderlog de 27/12 (era 23:00 na versão de 06/12). Confirme na passagem.'}
+ const ah=LG('Atenas','Londres','2027-02-05');if(ah)ah.to='Londres (Heathrow)';
+ const up=(s,k,o,n)=>{if(s&&s[k]===o)s[k]=n};
+ let s1=SY('Lisboa','2027-01-19');up(s1,'xin',73,133);
+ s1=SY('Praga','2027-01-25');up(s1,'xin',27,15);up(s1,'xout',210,209);
+ s1=SY('Istambul','2027-01-28');up(s1,'xout',110,320);
+ s1=SY('Istambul','2027-02-01');up(s1,'xin',44,60);
+ s1=SY('Atenas','2027-02-02');up(s1,'xin',51,125);up(s1,'xout',201,205);
+ s1=SY('Lisboa','2027-02-05');if(s1&&s1.co.d==='2027-02-07'){s1.ci.d='2027-02-06';up(s1,'xout',210,215);s1.note='Você pretende voltar às 19:00 para pegar as malas.'}
+ if(!T.stays.some(s=>trNorm(s.city)==='londres')){
+  const inL=T.legs.find(l=>l.from==='Atenas'&&l.dd==='2027-02-05'),outL=T.legs.find(l=>l.from==='Londres (STN)'&&l.dd==='2027-02-06');
+  T.stays.push({id:trId(),city:'Londres',name:'Hostelle London (só para mulheres)',ci:{d:'2027-02-05',t:''},co:{d:'2027-02-06',t:''},code:'6531633074',inLeg:inL?inL.id:'',outLeg:outL?outL.id:'',xin:60,xout:235,lang:'en',booked:'sim',note:'Faltam o horário de check-in e o de check-out. Você pretende sair às 17:00 com as malas.',stIn:'ask',stOut:'ask',lateSt:'ask'})}}
+
+/* cruzamento: chegada × check-in, saída × check-out */
+function trCalc(T,s){
+ const L=id=>T.legs.find(x=>x.id==id),a=L(s.inLeg),o=L(s.outLeg),r={missing:[],needIn:false,needOut:false,late:false,a,o};
+ const ci=s.ci.t?trDtm(s.ci.d,s.ci.t):null,co=s.co.t?trDtm(s.co.d,s.co.t):null,am=a&&a.at?trDtm(a.ad,a.at):null,dm=o&&o.dt?trDtm(o.dd,o.dt):null;
+ if(ci==null)r.missing.push('data e hora do check-in');
+ if(co==null)r.missing.push('data e hora do check-out');
+ if(!a)r.missing.push('trecho de chegada');else if(am==null)r.missing.push('horário de chegada do trecho');
+ if(!o)r.missing.push('trecho de saída');else if(dm==null)r.missing.push('horário de saída do trecho');
+ if(am!=null){r.arr=am;r.lod=am+(s.xin||0)}
+ if(am!=null&&ci!=null){r.ci=ci;r.gapIn=ci-r.lod;r.needIn=r.gapIn>0;if(!r.needIn){const c=((r.lod%1440)+1440)%1440;r.late=c>=1320||c<360}}
+ if(dm!=null){r.dep=dm;r.leave=dm-(s.xout||0)}
+ if(dm!=null&&co!=null){r.co=co;r.gapOut=r.leave-co;r.needOut=r.gapOut>0}
+ return r}
+function trItems(T){
+ const out=[];
+ T.stays.slice().sort(trSCmp).forEach(s=>{const c=trCalc(T,s);
+  if(c.needIn)out.push({k:'stIn',s,c,v:s.stIn||'ask',lab:'Guardar a mala antes do check-in',txt:`Você chega à hospedagem às ${trClk(c.lod)} e o check-in é às ${s.ci.t} (${trHm(c.gapIn)} antes).`});
+  if(c.late)out.push({k:'lateSt',s,c,v:s.lateSt||'ask',lab:'Check-in tardio',txt:`Você deve chegar à hospedagem às ${trClk(c.lod)}${trIso(c.lod)!=trIso(c.arr)?' (já em '+trDm(trIso(c.lod))+')':''}. Confirme que dá para fazer o check-in nesse horário.`});
+  if(c.needOut)out.push({k:'stOut',s,c,v:s.stOut||'ask',lab:'Guardar a mala depois do check-out',txt:`O check-out é às ${s.co.t}, mas você precisa sair às ${trClk(c.leave)} (${trHm(c.gapOut)} depois) para o trecho das ${c.o.dt}.`})});
+ return out}
+function trNights(T){
+ const legs=T.legs.filter(l=>l.dd&&l.ad),res=[];if(!legs.length)return res;
+ const first=legs.reduce((a,l)=>l.dd<a?l.dd:a,legs[0].dd),last=legs.reduce((a,l)=>l.ad>a?l.ad:a,legs[0].ad);
+ for(let n=first,g=0;n<last&&g<90;n=trAdd1(n),g++){
+  const stay=T.stays.find(s=>s.ci.d&&s.co.d&&s.ci.d<=n&&n<s.co.d),leg=T.legs.find(l=>l.dd==n&&l.ad&&l.ad>l.dd),end=trDtm(n,'23:59');
+  let loc=null,lm=-1;T.legs.forEach(l=>{const m=l.ad?trDtm(l.ad,l.at||'12:00'):null;if(m!=null&&m<=end&&m>lm){lm=m;loc=l}});
+  const row={d:n,stay,leg,loc,bad:'',txt:''};
+  if(!stay&&!leg){row.bad='none';row.txt=`${trDm(n)}: sem hospedagem e sem trecho noturno.`}
+  else if(stay&&loc&&trNorm(loc.to)&&trNorm(stay.city)&&trNorm(loc.to)!==trNorm(stay.city)){row.bad='city';row.txt=`${trDm(n)}: pelas suas passagens você estará em ${loc.to}, mas a hospedagem dessa noite é em ${stay.city} (${stay.name}). Falta uma hospedagem em ${loc.to}?`}
+  res.push(row)}
+ return res}
+function trPend(T){
+ const items=trItems(T),msgs=items.filter(i=>i.v!='ok'),buyL=T.legs.filter(l=>(l.st||'nao')=='nao'),buyP=T.passes.filter(p=>(p.st||'nao')=='nao'),buyS=T.stays.filter(s=>(s.booked||'sim')!='sim'),nights=trNights(T),badN=nights.filter(n=>n.bad),data=T.stays.filter(s=>trCalc(T,s).missing.length);
+ return{items,msgs,buyL,buyP,buyS,nights,badN,data,buy:buyL.length+buyP.length+buyS.length,total:msgs.length+buyL.length+buyP.length+buyS.length+badN.length+data.length}}
+/* mensagens prontas */
+function trMsgText(T,s,k,lang){
+ const c=trCalc(T,s),pt=lang=='pt',loc=pt?'pt-PT':'en-GB',dl=d=>d?pd(d).toLocaleDateString(loc,{day:'numeric',month:'long'}):'',nm=s.name||s.city,cd=s.code?(pt?` (reserva ${s.code})`:` (booking ${s.code})`):'';
+ const mode=l=>l?({voo:pt?'voo':'flight',onibus:pt?'autocarro':'bus',trem:pt?'comboio':'train'}[l.mode]||(pt?'transporte':'transport')):'';
+ if(k=='stIn')return pt?`Olá! Tenho uma reserva em ${nm}${cd}, de ${dl(s.ci.d)} a ${dl(s.co.d)}. Vou chegar a ${s.city} no dia ${dl(c.a.ad)} por volta das ${c.a.at}, antes da hora de check-in (${s.ci.t}). Seria possível deixar a minha bagagem aí até ao check-in? Muito obrigada!`:`Hello! I have a reservation at ${nm}${cd}, from ${dl(s.ci.d)} to ${dl(s.co.d)}. I will arrive in ${s.city} on ${dl(c.a.ad)} at around ${c.a.at}, before the check-in time (${s.ci.t}). Would it be possible to leave my luggage at the property until check-in? Thank you very much!`;
+ if(k=='stOut')return pt?`Olá! O meu check-out em ${nm}${cd} é a ${dl(s.co.d)} às ${s.co.t}, mas o meu ${mode(c.o)} sai às ${c.o.dt}. Seria possível deixar a bagagem aí depois do check-out até por volta das ${trClk(c.leave)}? Muito obrigada!`:`Hello! My check-out at ${nm}${cd} is on ${dl(s.co.d)} at ${s.co.t}, but my ${mode(c.o)} leaves at ${c.o.dt}. Would it be possible to leave my luggage at the property after check-out until about ${trClk(c.leave)}? Thank you very much!`;
+ return pt?`Olá! Tenho uma reserva em ${nm}${cd}, a partir de ${dl(s.ci.d)}. O meu ${mode(c.a)} chega a ${s.city} às ${c.a.at} do dia ${dl(c.a.ad)}, por isso devo chegar ao alojamento por volta das ${trClk(c.lod)}. É possível fazer o check-in a essa hora? Poderia enviar-me as instruções? Muito obrigada!`:`Hello! I have a reservation at ${nm}${cd}, from ${dl(s.ci.d)}. My ${mode(c.a)} arrives in ${s.city} at ${c.a.at} on ${dl(c.a.ad)}, so I expect to reach the property around ${trClk(c.lod)}. Is a late check-in possible? Could you send me the instructions? Thank you very much!`}
+function trMsgModal(id,k,text,copied){
+ modal=`<div class="ov"><div class="card"><h3>${copied?'Mensagem copiada':'Copie a mensagem'}</h3><p class="mut">${copied?'Cole no WhatsApp, no Booking, no Airbnb ou no e-mail.':'Não consegui copiar sozinho. Toque no texto, selecione tudo e copie.'}</p><textarea id="tr_mt" rows="8" readonly>${esc(text)}</textarea><div class="row"><button type="button" class="btn p" onclick="trMarkSent('${id}','${k}')">Marcar como enviada</button><button type="button" class="btn" onclick="cl()">Fechar</button></div></div></div>`;rend();
+ if(!copied)setTimeout(()=>{const t=$('#tr_mt');if(t){t.focus();t.select()}},60)}
+function trCopy(id,k){const T=trEnsure(),s=T.stays.find(x=>x.id==id);if(!s)return;const c=trCalc(T,s);if((k=='stIn'||k=='lateSt')&&!c.a||k=='stOut'&&!c.o)return;
+ const text=trMsgText(T,s,k,s.lang||'en');
+ try{navigator.clipboard.writeText(text).then(()=>trMsgModal(id,k,text,true),()=>trMsgModal(id,k,text,false))}catch(e){trMsgModal(id,k,text,false)}}
+const trMarkSent=(id,k)=>{const s=trEnsure().stays.find(x=>x.id==id);if(s){s[k]='sent';s[k+'At']=real;save()}cl()};
+/* edição */
+const trStay=id=>trEnsure().stays.find(x=>x.id==id);
+const trSt=(id,k,v)=>{const s=trStay(id);if(!s)return;s[k]=v;if(v=='sent')s[k+'At']=real;save();rend()};
+function trStayF(id,k,v){const s=trStay(id);if(!s)return;
+ if(k=='ci.d')s.ci.d=v;else if(k=='ci.t')s.ci.t=v;else if(k=='co.d')s.co.d=v;else if(k=='co.t')s.co.t=v;
+ else if(k=='xin'||k=='xout')s[k]=Math.min(1440,Math.max(0,Math.round(trNum(v))||0));
+ else s[k]=String(v).trim().slice(0,k=='note'?400:120);
+ save();rend()}
+function trStayAdd(){const T=trEnsure(),id=trId();T.stays.push({id,city:'',name:'',ci:{d:'',t:''},co:{d:'',t:''},code:'',inLeg:'',outLeg:'',xin:0,xout:0,lang:'en',booked:'sim',note:'',stIn:'ask',stOut:'ask',lateSt:'ask'});trOpen[id]=true;save();rend()}
+const trStayDel=id=>{const s=trStay(id);if(s)ask('Excluir a hospedagem “'+esc(s.name||s.city||'sem nome')+'”?',()=>{const T=trEnsure();T.stays=T.stays.filter(x=>x.id!=id);save();rend()})};
+const trLeg=id=>trEnsure().legs.find(x=>x.id==id);
+function trLegF(id,k,v){const l=trLeg(id);if(!l)return;l[k]=String(v).trim().slice(0,k=='note'?400:80);save();rend()}
+function trLegAdd(){const T=trEnsure(),id=trId();T.legs.push({id,mode:'onibus',from:'',to:'',dd:'',dt:'',ad:'',at:'',co:'',code:'',st:'nao',note:''});trOpen[id]=true;save();rend()}
+const trLegDel=id=>{const l=trLeg(id);if(l)ask('Excluir o trecho “'+esc((l.from||'?')+' → '+(l.to||'?'))+'”? Hospedagens ligadas a ele ficam sem trecho.',()=>{const T=trEnsure();T.legs=T.legs.filter(x=>x.id!=id);T.stays.forEach(s=>{if(s.inLeg==id)s.inLeg='';if(s.outLeg==id)s.outLeg=''});save();rend()})};
+const trLegSt=(id,v)=>{const l=trLeg(id);if(l){l.st=v;save();rend()}};
+const trPass=id=>trEnsure().passes.find(x=>x.id==id);
+function trPassF(id,k,v){const p=trPass(id);if(!p)return;p[k]=String(v).trim().slice(0,k=='note'?300:120);save();rend()}
+const trPassSt=(id,v)=>{const p=trPass(id);if(p){p.st=v;save();rend()}};
+function trPassAdd(){const T=trEnsure(),id=trId();T.passes.push({id,city:'',t:'',d:'',st:'nao',note:''});save();rend();setTimeout(()=>{const e=document.getElementById('tp_t_'+id);if(e)e.focus()},50)}
+const trPassDel=id=>{const p=trPass(id);if(p)ask('Excluir “'+esc(p.t||p.city||'item')+'”?',()=>{const T=trEnsure();T.passes=T.passes.filter(x=>x.id!=id);save();rend()})};
+/* telas */
+const trCfBlk=(s,k,txt)=>{const v=s[k]||'ask',at=s[k+'At'];return`<div class="tr-cf"><p>${txt}</p><div class="row"><select class="tr-sel ${v}" aria-label="Situação da confirmação" onchange="trSt('${s.id}','${k}',this.value)">${trOpts(TR_CF,v)}</select><button type="button" class="btn" onclick="trCopy('${s.id}','${k}')">Copiar mensagem</button></div>${v=='sent'&&at?`<div class="mut">Enviada em ${trDS(at)}. Ainda sem resposta?</div>`:''}</div>`};
+function trStayCard(T,s){
+ const c=trCalc(T,s),its=trItems({stays:[s],legs:T.legs}).filter(i=>i.v!='ok'),pend=its.length+(c.missing.length?1:0)+((s.booked||'sim')!='sim'?1:0);
+ const badge=pend?`<span class="tr-bd warn">${pend} ${pend==1?'pendência':'pendências'}</span>`:`<span class="tr-bd ok">Tudo certo</span>`;
+ let inB,outB='';
+ if(c.arr==null||c.ci==null)inB='<p class="mut">Informe o trecho de chegada e o horário do check-in para conferir.</p>';
+ else if(c.needIn)inB=trCfBlk(s,'stIn',`Você chega à cidade às ${c.a.at} e à hospedagem por volta das ${trClk(c.lod)}. O check-in é às ${s.ci.t}, então faltam ${trHm(c.gapIn)}. Peça para guardarem a sua mala.`);
+ else inB=`<p>Você chega à hospedagem por volta das ${trClk(c.lod)}, depois do check-in das ${s.ci.t}. Não precisa guardar a mala.</p>`;
+ if(c.late)inB+=trCfBlk(s,'lateSt',`Chegada tarde: por volta das ${trClk(c.lod)}${trIso(c.lod)!=trIso(c.arr)?' (já em '+trDm(trIso(c.lod))+')':''}. Confirme que dá para fazer o check-in nesse horário.`);
+ if(c.dep==null||c.co==null)outB='<p class="mut">Informe o trecho de saída e o horário do check-out para conferir.</p>';
+ else if(c.needOut)outB=trCfBlk(s,'stOut',`O check-out é às ${s.co.t}, mas você precisa sair às ${trClk(c.leave)} para o trecho das ${c.o.dt}. São ${trHm(c.gapOut)} depois do check-out. Peça para guardarem a mala.`);
+ else outB=`<p>Você precisa sair às ${trClk(c.leave)}, antes do check-out das ${s.co.t}. Não precisa guardar a mala.</p>`;
+ const legOpts=cur=>'<option value="">Nenhum</option>'+T.legs.slice().sort(trCmp).map(l=>`<option value="${l.id}"${l.id==cur?' selected':''}>${esc(trLegName(l))}</option>`).join('');
+ const i=s.id,fld=(lab,id,inner,full)=>`<div${full?' class="tr-full"':''}><label for="${id}">${lab}</label>${inner}</div>`;
+ const form=`<div class="tr-grid">${fld('Nome da hospedagem','sy_n_'+i,`<input id="sy_n_${i}" value="${esc(s.name)}" maxlength="120" onchange="trStayF('${i}','name',this.value)">`,1)}
+${fld('Cidade','sy_c_'+i,`<input id="sy_c_${i}" value="${esc(s.city)}" maxlength="120" onchange="trStayF('${i}','city',this.value)">`)}${fld('Reserva','sy_b_'+i,`<select id="sy_b_${i}" onchange="trStayF('${i}','booked',this.value)">${trOpts(TR_BK,s.booked||'sim')}</select>`)}
+${fld('Check-in (data)','sy_cd_'+i,`<input type="date" id="sy_cd_${i}" value="${s.ci.d}" onchange="trStayF('${i}','ci.d',this.value)">`)}${fld('Check-in (hora)','sy_ct_'+i,`<input type="time" id="sy_ct_${i}" value="${s.ci.t}" onchange="trStayF('${i}','ci.t',this.value)">`)}
+${fld('Check-out (data)','sy_od_'+i,`<input type="date" id="sy_od_${i}" value="${s.co.d}" onchange="trStayF('${i}','co.d',this.value)">`)}${fld('Check-out (hora)','sy_ot_'+i,`<input type="time" id="sy_ot_${i}" value="${s.co.t}" onchange="trStayF('${i}','co.t',this.value)">`)}
+${fld('Código da reserva','sy_k_'+i,`<input id="sy_k_${i}" value="${esc(s.code)}" maxlength="120" onchange="trStayF('${i}','code',this.value)">`,1)}
+${fld('Trecho de chegada','sy_il_'+i,`<select id="sy_il_${i}" onchange="trStayF('${i}','inLeg',this.value)">${legOpts(s.inLeg)}</select>`,1)}
+${fld('Minutos da chegada até a hospedagem (imigração, mala e trajeto)','sy_xi_'+i,`<input id="sy_xi_${i}" inputmode="numeric" value="${s.xin||''}" placeholder="0" onchange="trStayF('${i}','xin',this.value)">`,1)}
+${fld('Trecho de saída','sy_ol_'+i,`<select id="sy_ol_${i}" onchange="trStayF('${i}','outLeg',this.value)">${legOpts(s.outLeg)}</select>`,1)}
+${fld('Minutos para sair da hospedagem até o embarque (trajeto e antecedência)','sy_xo_'+i,`<input id="sy_xo_${i}" inputmode="numeric" value="${s.xout||''}" placeholder="0" onchange="trStayF('${i}','xout',this.value)">`,1)}
+${fld('Idioma da mensagem','sy_l_'+i,`<select id="sy_l_${i}" onchange="trStayF('${i}','lang',this.value)">${trOpts(TR_LANG,s.lang||'en')}</select>`,1)}
+${fld('Anotações','sy_a_'+i,`<textarea id="sy_a_${i}" class="pl-ta pl-fld" rows="2" maxlength="400" onchange="trStayF('${i}','note',this.value)">${esc(s.note||'')}</textarea>`,1)}
+<div class="tr-full"><button type="button" class="btn d" onclick="trStayDel('${i}')">Excluir hospedagem</button></div></div>`;
+ return`<details class="tr-det"${trOpen[i]?' open':''} ontoggle="trTg('${i}',this.open)"><summary><b>${esc(s.city||'Nova hospedagem')}</b><span class="mut">${trDS(s.ci.d)} a ${trDS(s.co.d)}</span>${badge}</summary><div class="tr-dbody">${s.name?`<p class="mut">${esc(s.name)}${s.code?' · '+esc(s.code):''}</p>`:''}${c.missing.length?`<p class="tr-miss">Falta informar: ${c.missing.join(', ')}.</p>`:''}${(s.booked||'sim')!='sim'?'<p class="tr-miss">Esta hospedagem está como “Falta reservar”.</p>':''}<h4 class="rv-sub">Chegada e check-in</h4>${inB}<h4 class="rv-sub">Saída e check-out</h4>${outB}<h4 class="rv-sub">Dados da reserva</h4>${form}</div></details>`}
+function trStaysView(T){
+ const P=trPend(T),st=T.stays.slice().sort(trSCmp);
+ return`<div class="card tr-hero"><b>Hospedagens</b><div class="mut">${st.length} ${st.length==1?'reserva':'reservas'} · ${P.msgs.length?P.msgs.length+(P.msgs.length==1?' confirmação pendente':' confirmações pendentes'):'nenhuma confirmação pendente'}</div><p class="mut">O app cruza a hora em que você chega à cidade com o check-in, e a hora em que precisa sair com o check-out, para dizer quando é preciso pedir para guardarem a mala. Toque numa hospedagem para ver e editar.</p><button type="button" class="btn p" onclick="trStayAdd()">Adicionar hospedagem</button></div>${st.map(s=>trStayCard(T,s)).join('')}`}
+function trLegCard(T,l){
+ const v=l.st||'nao',i=l.id,fld=(lab,id,inner,full)=>`<div${full?' class="tr-full"':''}><label for="${id}">${lab}</label>${inner}</div>`,mode=(TR_MODE.find(m=>m[0]==l.mode)||['','Outro'])[1];
+ const form=`<div class="tr-grid">${fld('Tipo','tl_m_'+i,`<select id="tl_m_${i}" onchange="trLegF('${i}','mode',this.value)">${trOpts(TR_MODE,l.mode)}</select>`)}${fld('Empresa e voo','tl_c_'+i,`<input id="tl_c_${i}" value="${esc(l.co)}" maxlength="80" onchange="trLegF('${i}','co',this.value)">`)}
+${fld('Origem','tl_f_'+i,`<input id="tl_f_${i}" value="${esc(l.from)}" maxlength="80" onchange="trLegF('${i}','from',this.value)">`)}${fld('Destino','tl_t_'+i,`<input id="tl_t_${i}" value="${esc(l.to)}" maxlength="80" onchange="trLegF('${i}','to',this.value)">`)}
+${fld('Saída (data)','tl_dd_'+i,`<input type="date" id="tl_dd_${i}" value="${l.dd}" onchange="trLegF('${i}','dd',this.value)">`)}${fld('Saída (hora)','tl_dt_'+i,`<input type="time" id="tl_dt_${i}" value="${l.dt}" onchange="trLegF('${i}','dt',this.value)">`)}
+${fld('Chegada (data)','tl_ad_'+i,`<input type="date" id="tl_ad_${i}" value="${l.ad}" onchange="trLegF('${i}','ad',this.value)">`)}${fld('Chegada (hora)','tl_at_'+i,`<input type="time" id="tl_at_${i}" value="${l.at}" onchange="trLegF('${i}','at',this.value)">`)}
+${fld('Código da reserva','tl_k_'+i,`<input id="tl_k_${i}" value="${esc(l.code)}" maxlength="80" onchange="trLegF('${i}','code',this.value)">`,1)}
+${fld('Anotações','tl_n_'+i,`<textarea id="tl_n_${i}" class="pl-ta pl-fld" rows="2" maxlength="400" onchange="trLegF('${i}','note',this.value)">${esc(l.note||'')}</textarea>`,1)}
+<div class="tr-full"><button type="button" class="btn d" onclick="trLegDel('${i}')">Excluir trecho</button></div></div>`;
+ return`<div class="tr-leg ${v}"><div class="tr-lhead"><div class="tr-ldt"><b>${trDS(l.dd)}</b><span>${l.dt||'--:--'}</span></div><div class="f"><b>${esc(l.from||'?')} → ${esc(l.to||'?')}</b><div class="mut">${mode}${l.co?' · '+esc(l.co):''}${l.ad&&l.at?' · chega '+(l.ad!=l.dd?trDm(l.ad)+' ':'')+l.at:''}${l.code?' · '+esc(l.code):''}</div></div><select class="tr-sel ${v}" aria-label="Situação da compra" onchange="trLegSt('${i}',this.value)">${trOpts(TR_PU,v)}</select></div>${l.note?`<div class="mut tr-lnote">${esc(l.note)}</div>`:''}<details class="tr-edit"${trOpen[i]?' open':''} ontoggle="trTg('${i}',this.open)"><summary>Editar</summary>${form}</details></div>`}
+function trTransp(T){
+ const legs=T.legs.slice().sort(trCmp),ok=legs.filter(x=>x.st=='sim').length,na=legs.filter(x=>x.st=='na').length,pend=legs.length-ok-na,ps=T.passes.slice().sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:(a.d||'9')>(b.d||'9')?1:0),pok=ps.filter(x=>x.st!='nao').length;
+ return`<div class="card tr-hero"><b>Transportes</b><div class="mut">${ok} de ${legs.length} trechos comprados${pend?' · '+pend+' '+(pend==1?'falta comprar':'faltam comprar'):''}</div><div class="bar"><i style="width:${legs.length?Math.round(100*(ok+na)/legs.length):0}%"></i></div><button type="button" class="btn p" onclick="trLegAdd()">Adicionar trecho</button></div>${legs.map(l=>trLegCard(T,l)).join('')}
+<div class="card"><h3>Passes e transporte local</h3><p class="mut">${pok} de ${ps.length} resolvidos. Marque “Não precisa” onde for a pé.</p>${ps.map(p=>{const v=p.st||'nao',i=p.id;return`<div class="tr-pass ${v}"><div class="tr-phead"><input class="tr-city" style="width:${Math.max(9,(p.city||'').length+3)}ch" value="${esc(p.city)}" maxlength="40" aria-label="Cidade" onchange="trPassF('${i}','city',this.value)"><select class="tr-sel ${v}" aria-label="Situação" onchange="trPassSt('${i}',this.value)">${trOpts(TR_PU,v)}</select></div><textarea id="tp_t_${i}" class="pl-in pl-ta" rows="1" maxlength="120" aria-label="Descrição" onchange="trPassF('${i}','t',this.value)">${esc(p.t)}</textarea><div class="tr-prow"><input type="date" value="${p.d||''}" aria-label="Data de uso" onchange="trPassF('${i}','d',this.value)"><button type="button" class="btn d pl-x" aria-label="Excluir" onclick="trPassDel('${i}')">✕</button></div>${p.note?`<div class="mut">${esc(p.note)}</div>`:''}</div>`}).join('')}<button type="button" class="btn p" onclick="trPassAdd()">Adicionar passe</button></div>`}
+function trConfCard(T){
+ const P=trPend(T);
+ return`<div class="card tr-conf"><h3>Conferência</h3><p class="mut">${P.total?P.total+(P.total==1?' item para resolver.':' itens para resolver.'):'Tudo conferido.'}</p><div class="tr-sum"><div><div class="big">${P.msgs.length}</div><div class="mut">Malas e check-in</div></div><div><div class="big">${P.buy}</div><div class="mut">Compras</div></div><div><div class="big">${P.badN.length+P.data.length}</div><div class="mut">Noites e dados</div></div></div><button type="button" class="btn p" onclick="trSec('conf')">Abrir conferência</button></div>`}
+function trConf(T){
+ const P=trPend(T),its=P.items.slice().sort((a,b)=>(a.v=='ok')-(b.v=='ok'));
+ const itRow=i=>`<div class="tr-cf${i.v=='ok'?' done':''}"><b>${esc(i.s.city||'Hospedagem')}</b> <span class="mut">${esc(i.lab)}</span><p>${i.txt}</p><div class="row"><select class="tr-sel ${i.v}" aria-label="Situação" onchange="trSt('${i.s.id}','${i.k}',this.value)">${trOpts(TR_CF,i.v)}</select><button type="button" class="btn" onclick="trCopy('${i.s.id}','${i.k}')">Copiar mensagem</button></div>${i.v=='sent'&&i.s[i.k+'At']?`<div class="mut">Enviada em ${trDS(i.s[i.k+'At'])}. Ainda sem resposta?</div>`:''}</div>`;
+ const buyRow=(t,sub,fn)=>`<div class="tr-buy"><div class="f"><b>${esc(t)}</b><div class="mut">${esc(sub)}</div></div><button type="button" class="btn" onclick="${fn}">Marcar como comprado</button></div>`;
+ const nightsOk=P.nights.length-P.badN.length;
+ return`<div class="card tr-hero"><b>Conferência</b><div class="mut">${P.total?P.total+(P.total==1?' item para resolver':' itens para resolver'):'Tudo conferido'}</div><div class="tr-sum"><div><div class="big">${P.msgs.length}</div><div class="mut">Malas e check-in</div></div><div><div class="big">${P.buy}</div><div class="mut">Compras</div></div><div><div class="big">${P.badN.length+P.data.length}</div><div class="mut">Noites e dados</div></div></div></div>
+<div class="card"><h3>Malas e check-in</h3>${its.length?`<p class="mut">${P.msgs.length} de ${its.length} ainda sem confirmação. Copie a mensagem, envie ao anfitrião e marque a situação.</p>${its.map(itRow).join('')}`:'<p class="mut">Nenhuma conferência necessária com os horários atuais.</p>'}</div>
+<div class="card"><h3>Compras</h3>${P.buy?`${P.buyL.map(l=>buyRow(l.from+' → '+l.to,trDS(l.dd)+' '+(l.dt||'--:--')+(l.co?' · '+l.co:''),"trLegSt('"+l.id+"','sim')")).join('')}${P.buyP.map(p=>buyRow((p.city?p.city+': ':'')+p.t,p.d?'Para usar em '+trDS(p.d):'Sem data',"trPassSt('"+p.id+"','sim')")).join('')}${P.buyS.map(s=>`<div class="tr-buy"><div class="f"><b>${esc(s.city||'Hospedagem')}: ${esc(s.name)}</b><div class="mut">Falta reservar</div></div><button type="button" class="btn" onclick="trStayF('${s.id}','booked','sim')">Marcar como reservado</button></div>`).join('')}`:'<p class="mut">Todos os trechos, passes e reservas estão resolvidos.</p>'}</div>
+<div class="card"><h3>Noites</h3><p class="mut">${nightsOk} de ${P.nights.length} noites cobertas por uma hospedagem ou por um trecho noturno.</p>${P.badN.length?P.badN.map(n=>`<div class="tr-cf"><p>${esc(n.txt)}</p><div class="row"><button type="button" class="btn" onclick="trSec('logi')">Ver hospedagens</button><button type="button" class="btn" onclick="trStayAdd();trSec('logi')">Adicionar hospedagem</button></div></div>`).join(''):'<p>Nenhum problema encontrado.</p>'}</div>
+${P.data.length?`<div class="card"><h3>Dados que faltam</h3>${P.data.map(s=>`<div class="tr-cf"><p><b>${esc(s.city||'Hospedagem')}</b>: falta ${trCalc(T,s).missing.join(', ')}.</p><button type="button" class="btn" onclick="trOpen['${s.id}']=true;trSec('logi')">Abrir</button></div>`).join('')}</div>`:''}`}
+
+/* ===== Viagens: Eurotrip 2027 e viagem de dezembro ===== */
+const TR_ST='2027-01-17',TR_EN='2027-02-09';
+const TR_DEF={food:{start:'2027-01-19',end:'2027-02-08',daily:15,luanda:20},dec:{dest:'Bolívia ou Salvador (em aberto)',budget:8000,notes:''}};
+let trS='resumo';
+const trId=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const trD=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const trNum=v=>{let t=String(v==null?'':v).trim().replace(/[^\d.,-]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');return parseFloat(t)};
+const trE=n=>(n<0?'−':'')+'€\u00a0'+Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const trWd=d=>fmt(d,{weekday:'short'}).replace('.',''),trDm=d=>fmt(d,{day:'2-digit',month:'2-digit'}),trIn=v=>String(v==null?'':v).replace('.',',');
+function trSeed0(){
+ const D=[
+ ['2027-01-17','Rio de Janeiro','Saída de casa à noite, rumo à rodoviária',4],
+ ['2027-01-18','São Paulo','Rio → São Paulo → voo. Chegada a Lisboa no dia seguinte',4],
+ ['2027-01-19','Lisboa','Chegada a Lisboa',1],
+ ['2027-01-20','Lisboa → Paris','Torre Eiffel durante o passeio pelo Sena',2],
+ ['2027-01-21','Paris','Disneyland Paris',2],
+ ['2027-01-22','Paris','Torre Eiffel vista do Trocadéro',2],
+ ['2027-01-23','Paris → Copenhague','Kosmisk Rum',5],
+ ['2027-01-24','Copenhague','Nyhavn. Passe de 24h e ferry, a confirmar',5],
+ ['2027-01-25','Praga','Lennon Wall e Klementinum (horário do ingresso a definir)',0],
+ ['2027-01-26','Praga','Relógio Astronômico e Praça da Cidade Velha',0],
+ ['2027-01-27','Budapeste','Liberty Bridge',3],
+ ['2027-01-28','Budapeste → Istambul','Bastião dos Pescadores, antes do deslocamento',3],
+ ['2027-01-29','Istambul','Grande Bazar',6],
+ ['2027-01-30','Istambul','Blue Mosque',6],
+ ['2027-01-31','Pamukkale','Travertinos brancos',6],
+ ['2027-02-01','Istambul','Retorno a Istambul. Torre de Gálata vista da rua',6],
+ ['2027-02-02','Istambul → Atenas','Acrópole iluminada vista da Colina de Filopapo',7],
+ ['2027-02-03','Atenas','Partenon, na Acrópole',7],
+ ['2027-02-04','Metéora','Mosteiros sobre as formações rochosas',7],
+ ['2027-02-05','Atenas → Londres','Estádio Panatenaico',0],
+ ['2027-02-06','Londres','Big Ben. Voo de Londres para Lisboa',0],
+ ['2027-02-07','Sintra ou Lisboa','Prioridade: Sintra. Se estiver cansada ou com neblina, passeio por Lisboa. Coimbra em aberto. Voo para São Paulo',1],
+ ['2027-02-08','Luanda → São Paulo','Conexão em Luanda e chegada a São Paulo',4],
+ ['2027-02-09','São Paulo → Rio','Viagem de volta. Chegada em casa pela manhã',4]
+ ].map(x=>({d:x[0],city:x[1],plan:x[2],c:x[3],ok:false}));
+ const F=(city,limit,note,items)=>({city,limit,note,items:items.map(t=>({id:trId(),t,done:false}))});
+ const share='Aqui dá para dividir algumas porções com as outras duas pessoas.';
+ return{v:1,days:D,
+  todos:[{id:trId(),t:'Comprar o ônibus para Pamukkale (a venda ainda não abriu)',due:'',done:false},{id:trId(),t:'Definir o horário do ingresso do Klementinum (25/01)',due:'',done:false}],
+  foods:[
+   F('Paris',15,share,['Croissant','Baguete','Macarons','Crêpe']),
+   F('Copenhague',10,'Se os dois passarem do limite, escolha só um.',['Smørrebrød','Kanelsnegl']),
+   F('Praga',10,'',['Medovník ou trdelník']),
+   F('Budapeste',10,'',['Lángos']),
+   F('Istambul',15,'Künefe só se couber.',['Pide','Lokum (manjar turco)','Künefe']),
+   F('Atenas',15,'',['Souvlaki','Iogurte grego']),
+   F('Londres',10,'',['Pie & mash','Sausage roll']),
+   F('Sintra',10,share,['Travesseiro','Queijada']),
+   F('Lisboa',0,'Sem experiência gastronômica específica.',[])],
+  food:Object.assign({log:[]},TR_DEF.food),dec:Object.assign({},TR_DEF.dec)}}
+function trEnsure(){
+ let T=S.trip,ch=false;
+ if(!T||![1,2,3].includes(T.v)||!Array.isArray(T.days)||!Array.isArray(T.foods)){T=S.trip=trSeed();ch=true}
+ if(!Array.isArray(T.legs)||!Array.isArray(T.stays)||!Array.isArray(T.passes)){const L=trSeedLogi();T.legs=L.legs;T.stays=L.stays;T.passes=L.passes;T.v=2;ch=true}
+ if(T.v<3){trMig3(T);T.v=3;ch=true}
+ trFix(T);
+ if(!Array.isArray(T.todos))T.todos=[];
+ T.food=Object.assign({},TR_DEF.food,T.food||{});if(!Array.isArray(T.food.log))T.food.log=[];
+ T.dec=Object.assign({},TR_DEF.dec,T.dec||{});
+ if(ch)save();return T}
+const trSec=k=>{trS=k;rend()};
+const trMsg=t=>plMsg(t);
+function trPhase(T){
+ const n=T.days.length;
+ if(real<TR_ST){const k=trD(real,TR_ST);return{big:String(k),t:k==1?'dia para a saída':'dias para a saída',sub:'Saída em '+trDm(TR_ST)+', à noite. Volta em '+trDm(TR_EN)+', de manhã.',cur:null}}
+ if(real<=TR_EN){const x=T.days.find(y=>y.d===real)||null;return{big:String(trD(TR_ST,real)+1),t:'de '+n+' dias de viagem',sub:x?x.city:'',cur:x}}
+ return{big:'',t:'Viagem concluída',sub:'A volta foi em '+trDm(TR_EN)+'.',cur:null}}
+/* dias */
+const trDay=(i,k,v)=>{const x=trEnsure().days[i];v=String(v).trim();if(!x||(k=='city'&&!v))return;x[k]=v;save()};
+const trDayOk=(i,c)=>{const x=trEnsure().days[i];if(x){x.ok=c;save();rend()}};
+/* pendências */
+const trTodoGet=id=>trEnsure().todos.find(x=>x.id==id);
+function trTodoAdd(){const el=$('#tr_td'),t=el&&el.value.trim();if(!t){if(el)el.focus();return}trEnsure().todos.push({id:trId(),t:t.slice(0,160),due:'',done:false});save();rend()}
+const trTodoDone=(id,c)=>{const x=trTodoGet(id);if(x){x.done=c;save();rend()}};
+const trTodoTxt=(id,v)=>{const x=trTodoGet(id);if(x&&String(v).trim()){x.t=String(v).trim();save()}};
+const trTodoDue=(id,v)=>{const x=trTodoGet(id);if(x){x.due=v||'';save()}};
+const trTodoDel=id=>{const x=trTodoGet(id);if(x)ask('Excluir a pendência “'+esc(x.t)+'”?',()=>{const T=trEnsure();T.todos=T.todos.filter(y=>y.id!=id);save();rend()})};
+/* comidas */
+const trFoodDone=(ci,ii,c)=>{const x=trEnsure().foods[ci].items[ii];if(x){x.done=c;save();rend()}};
+function trFoodAdd(ci){const el=$('#tr_f'+ci),t=el&&el.value.trim();if(!t){if(el)el.focus();return}trEnsure().foods[ci].items.push({id:trId(),t:t.slice(0,60),done:false});save();rend()}
+const trFoodDel=(ci,ii)=>{const f=trEnsure().foods[ci],x=f&&f.items[ii];if(x)ask('Remover “'+esc(x.t)+'” da lista de '+esc(f.city)+'?',()=>{f.items.splice(ii,1);save();rend()})};
+/* orçamento de alimentação */
+function trFoodF(k,v){const x=trNum(v);if(!(x>=0)){rend();return}trEnsure().food[k]=Math.round(x*100)/100;save();rend()}
+function trLogAdd(){const T=trEnsure(),v=trNum($('#tr_v').value),d=$('#tr_d').value,t=($('#tr_t').value||'').trim().slice(0,60);
+ if(!(v>0))return trMsg('Informe um valor em euros maior que zero.');if(!d)return trMsg('Escolha a data do gasto.');
+ T.food.log.push({id:trId(),d,t,v:Math.round(v*100)/100});save();rend()}
+const trLogDel=id=>{const T=trEnsure(),x=T.food.log.find(y=>y.id==id);if(x)ask('Excluir o gasto de '+trE(x.v)+' em '+trDm(x.d)+'?',()=>{const i=T.food.log.findIndex(y=>y.id==id);if(i>=0)T.food.log.splice(i,1);save();rend()})};
+/* dezembro */
+function trDec(k,v){const D=trEnsure().dec;if(k=='budget'){const x=trNum(v);if(!(x>=0)){rend();return}D.budget=Math.round(x*100)/100}else D[k]=String(v).trim();save()}
+/* telas */
+function trView(){
+ const T=trEnsure();
+ const secs=[['resumo','Resumo'],['roteiro','Roteiro'],['logi','Hospedagens'],['transp','Transportes'],['conf','Conferência'],['comidas','Comidas'],['orcamento','Orçamento'],['dez','Dezembro']];
+ if(!secs.some(x=>x[0]==trS))trS='resumo';
+ const chips=secs.map(x=>`<button type="button" class="chip${x[0]==trS?' on':''}" aria-pressed="${x[0]==trS}" onclick="trSec('${x[0]}')">${x[1]}</button>`).join('');
+ const body={resumo:trResumo,roteiro:trRoteiro,logi:trStaysView,transp:trTransp,conf:trConf,comidas:trComidas,orcamento:trOrc,dez:trDez}[trS];
+ return`<h2>Viagens</h2><div class="tr-chips" role="group" aria-label="Seções de Viagens">${chips}</div>${body(T)}`}
+function trResumo(T){
+ const days=T.days,ok=days.filter(x=>x.ok).length,P=trPhase(T),nx=P.cur||(real<TR_ST?days[0]:null);
+ const hero=`<div class="card tr-hero"><div class="tr-count">${P.big?`<div class="big">${P.big}</div>`:''}<div class="f"><b>${esc(P.t)}</b><div class="mut">${esc(P.sub)}</div></div></div><div class="bar"><i style="width:${days.length?Math.round(100*ok/days.length):0}%"></i></div><div class="mut">${ok} de ${days.length} dias com reservas confirmadas</div></div>`;
+ const next=nx?`<div class="card"><h3>${P.cur?'Hoje':'Primeiro dia'}</h3><div class="row"><span class="tag k${nx.c}">${esc(nx.city)}</span><span class="mut">${trWd(nx.d)}, ${trDm(nx.d)}</span></div><p>${esc(nx.plan)}</p><button type="button" class="btn" onclick="trSec('roteiro')">Ver o roteiro</button></div>`:'';
+ const open=T.todos.filter(x=>!x.done).length;
+ const rows=T.todos.map(x=>{const late=x.due&&!x.done&&x.due<real;return`<div class="tr-todo"><div class="pl-row"><input type="checkbox" ${x.done?'checked':''} aria-label="Concluir pendência" onchange="trTodoDone('${x.id}',this.checked)"><textarea class="pl-in pl-ta${x.done?' pl-done':''}" rows="1" maxlength="160" aria-label="Pendência" onchange="trTodoTxt('${x.id}',this.value)">${esc(x.t)}</textarea><button type="button" class="btn d pl-x" aria-label="Excluir pendência" onclick="trTodoDel('${x.id}')">✕</button></div><div class="pl-date"><label for="tr_due_${x.id}">Prazo</label><input type="date" id="tr_due_${x.id}" value="${x.due||''}" onchange="trTodoDue('${x.id}',this.value)">${late?'<span class="tr-late">atrasada</span>':''}</div></div>`}).join('');
+ const todo=`<div class="card"><h3>Pendências da viagem</h3><p class="mut">${T.todos.length?open+' em aberto de '+T.todos.length+'.':'Nada por aqui ainda.'}</p>${rows}<div class="pl-row"><input class="pl-in" id="tr_td" maxlength="160" placeholder="Nova pendência" aria-label="Nova pendência" onkeydown="if(event.key==='Enter')trTodoAdd()"><button type="button" class="btn p" onclick="trTodoAdd()">Adicionar</button></div></div>`;
+ return hero+trConfCard(T)+next+todo}
+function trRoteiro(T){
+ const days=T.days,ok=days.filter(x=>x.ok).length;
+ return`<div class="card"><p class="mut">${ok} de ${days.length} dias com reservas confirmadas. Os horários detalhados continuam no seu roteiro do Wanderlog.</p>${days.map((x,i)=>`<div class="tr-day${x.d===real?' now':''}"><div class="tr-date"><b>${x.d.slice(8)}</b><span>${trWd(x.d)}</span></div><div class="tr-body"><div class="tr-top"><input class="tr-city k${x.c}" style="width:${Math.max(9,x.city.length+3)}ch" value="${esc(x.city)}" maxlength="40" aria-label="Cidade do dia ${trDm(x.d)}" onchange="trDay(${i},'city',this.value);this.style.width=Math.max(9,this.value.length+3)+'ch'"></div><textarea class="pl-in pl-ta" rows="1" maxlength="260" aria-label="Plano do dia ${trDm(x.d)}" onchange="trDay(${i},'plan',this.value)">${esc(x.plan)}</textarea><label class="tr-ok"><input type="checkbox" ${x.ok?'checked':''} onchange="trDayOk(${i},this.checked)"> Reservas ok</label></div></div>`).join('')}</div>`}
+function trComidas(T){
+ const all=T.foods.flatMap(f=>f.items),done=all.filter(x=>x.done).length;
+ const top=`<div class="card tr-hero"><b>Comidas para provar</b><div class="mut">${done} de ${all.length} já provadas</div><div class="bar"><i style="width:${all.length?Math.round(100*done/all.length):0}%"></i></div></div>`;
+ return top+T.foods.map((f,ci)=>{const d=f.items.filter(x=>x.done).length;return`<div class="card"><div class="row tr-fhead"><h3 class="f">${esc(f.city)}</h3>${f.limit?`<span class="tag">limite € ${f.limit}</span>`:''}<span class="mut">${d}/${f.items.length}</span></div>${f.note?`<p class="mut">${esc(f.note)}</p>`:''}${f.items.map((x,ii)=>`<div class="pl-row"><input type="checkbox" ${x.done?'checked':''} aria-label="Já provei ${esc(x.t)}" onchange="trFoodDone(${ci},${ii},this.checked)"><div class="f${x.done?' pl-done':''}">${esc(x.t)}</div><button type="button" class="btn d pl-x" aria-label="Remover ${esc(x.t)}" onclick="trFoodDel(${ci},${ii})">✕</button></div>`).join('')}<div class="pl-row"><input class="pl-in" id="tr_f${ci}" maxlength="60" placeholder="Adicionar comida" aria-label="Adicionar comida em ${esc(f.city)}" onkeydown="if(event.key==='Enter')trFoodAdd(${ci})"><button type="button" class="btn p" onclick="trFoodAdd(${ci})">Adicionar</button></div></div>`}).join('')}
+function trOrc(T){
+ const F=T.food,n=trD(F.start,F.end)+1,budget=n*F.daily,spent=F.log.reduce((a,x)=>a+x.v,0),el=real<F.start?0:real>F.end?n:trD(F.start,real)+1;
+ const acc=el*F.daily-spent,left=budget-spent,free=left-F.luanda,pcs=budget>0?Math.min(100,Math.round(100*spent/budget)):0;
+ const defD=real<F.start?F.start:real>F.end?F.end:real,ng=v=>v<0?'tr-neg':'';
+ const rows=F.log.length?F.log.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).map(x=>`<div class="tr-lrow"><span class="mut">${trDm(x.d)}</span><span class="f">${esc(x.t||'—')}</span><b>${trE(x.v)}</b><button type="button" class="btn d pl-x" aria-label="Excluir gasto" onclick="trLogDel('${x.id}')">✕</button></div>`).join(''):'<p class="mut">Nenhum gasto registrado ainda.</p>';
+ return`<div class="card"><h3>Orçamento de alimentação</h3><p class="mut">${n} dias, de ${trDm(F.start)} a ${trDm(F.end)}, com ${trE(F.daily)} por dia. É um saldo único: o dia que custa menos deixa dinheiro para os outros. Registre tudo em euros e converta liras e libras na hora.</p>
+<div class="tr-sum"><div><div class="big">${trE(budget)}</div><div class="mut">Orçamento</div></div><div><div class="big">${trE(spent)}</div><div class="mut">Gasto</div></div><div><div class="big ${ng(left)}">${trE(left)}</div><div class="mut">Restante</div></div></div>
+<div class="bar"><i style="width:${pcs}%"></i></div>
+<p>${el?`Saldo acumulado até hoje: <b class="${ng(acc)}">${trE(acc)}</b> <span class="mut">(${el} ${el==1?'dia':'dias'} × ${trE(F.daily)} menos o gasto)</span>`:`A contagem dos dias começa em ${trDm(F.start)}.`}</p>
+<p>Sem tocar na reserva de Luanda: <b class="${ng(free)}">${trE(free)}</b>${el?` · média por dia: <b>${trE(spent/el)}</b>`:''}</p>
+<div class="row"><div class="f"><label for="tr_fd">Valor por dia (€)</label><input id="tr_fd" inputmode="decimal" value="${trIn(F.daily)}" onchange="trFoodF('daily',this.value)"></div><div class="f"><label for="tr_fl">Reserva para Luanda (€)</label><input id="tr_fl" inputmode="decimal" value="${trIn(F.luanda)}" onchange="trFoodF('luanda',this.value)"></div></div>
+<h4 class="rv-sub">Registrar gasto</h4><div class="tr-form"><div><label for="tr_d">Data</label><input type="date" id="tr_d" value="${defD}"></div><div><label for="tr_v">Valor (€)</label><input id="tr_v" inputmode="decimal" placeholder="0,00"></div><div class="tr-full"><label for="tr_t">Descrição (opcional)</label><input id="tr_t" maxlength="60" placeholder="Ex.: mercado" onkeydown="if(event.key==='Enter')trLogAdd()"></div><div class="tr-full"><button type="button" class="btn p" onclick="trLogAdd()">Registrar gasto</button></div></div>
+<h4 class="rv-sub">Gastos registrados</h4>${rows}</div>
+<div class="card"><p class="mut">Os outros gastos da viagem, em qualquer moeda e com cotação, ficam nas Finanças, em Viagens. Aqui é só o controle da comida.</p></div>`}
+function trDez(T){
+ const D=T.dec,g=S.goals.find(x=>x.id=='g12'&&!x.arch),st=g?(g.steps||[]).slice().sort((a,b)=>(a.due||'')<(b.due||'')?-1:(a.due||'')>(b.due||'')?1:0):[],dec=st.find(x=>x.t.startsWith('Comparar custos'));
+ let dl='';if(dec&&dec.due){const k=trD(real,dec.due),dt=fmt(dec.due,{day:'2-digit',month:'long'});dl=k>0?'Faltam '+k+' dias para decidir o destino (até '+dt+').':k==0?'A decisão do destino é hoje.':'O prazo da decisão ('+dt+') já passou.'}
+ return`<div class="card"><h3>Viagem de dezembro</h3><label for="tr_dd">Destino</label><input id="tr_dd" value="${esc(D.dest)}" maxlength="60" onchange="trDec('dest',this.value)"><label for="tr_db">Orçamento estimado (R$)</label><input id="tr_db" inputmode="decimal" value="${trIn(D.budget)}" onchange="trDec('budget',this.value)"><p>${dl?esc(dl):'<span class="mut">A etapa de decisão não está no Plano.</span>'}</p>
+${st.length?`<h4 class="rv-sub">Etapas no Plano</h4>${st.map(x=>`<div class="rv-st${x.done?' pl-done':''}"><span aria-hidden="true">${x.done?'✓':'○'}</span> ${esc(x.t)}${x.due?` <span class="mut">· ${fmt(x.due,{day:'2-digit',month:'short'})}</span>`:''}</div>`).join('')}`:''}
+<label for="tr_dn" style="display:block;margin-top:.8rem">Anotações</label><textarea id="tr_dn" class="pl-ta pl-fld" rows="3" maxlength="600" onchange="trDec('notes',this.value)">${esc(D.notes)}</textarea>
+<button type="button" class="btn p" onclick="planQ=1;planM=5;go('plano')">Abrir no Plano</button></div>`}
+
 const ICONS={
 home:'<path d="M4 11 12 4l8 7"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>',
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
@@ -615,6 +998,7 @@ cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 
 target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
 flag:'<path d="M5.5 21V4"/><path d="M5.5 5h11l-2.2 3.6 2.2 3.4h-11"/>',
 gift:'<rect x="3.5" y="9" width="17" height="4" rx="1.2"/><path d="M5 13v7h14v-7M12 9v11"/><path d="M12 9C10 5 6.5 5.2 7 7.4 7.4 9 10 9 12 9ZM12 9c2-4 5.5-3.8 5-1.6-.4 1.6-3 1.6-5 1.6Z"/>',
+plane:'<path d="M21 3.5 3 10.5l7 3 3 7 8-17Z"/><path d="M10 13.5 21 3.5"/>',
 trend:'<path d="M3.5 17 9 11.5l4 4L20.5 7"/><path d="M15 7h5.5v5.5"/>',
 db:'<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>',
 book:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5v13"/>',
@@ -624,7 +1008,7 @@ heart:'<path d="M12 19.5s-7-4.3-7-9.7A4 4 0 0 1 12 7.3a4 4 0 0 1 7 2.500c0 5.4-7
 gem:'<path d="M7 5h10l4 5.500-9 9.500-9-9.500L7 5Z"/><path d="M3 10.500h18M9.500 5 8 10.500l4 9.500 4-9.500L14.5 5"/>'
 };
 const ic=(n,z=22)=>`<svg class="ic" viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
-const TABS=[['ini',ic('home'),'Início',ini],['dia',ic('sun'),'Meu dia',dia],['cal',ic('cal'),'Calendário',cal],['metas',ic('target'),'Metas',metas],['plano',ic('flag'),'Plano',plano2027],['pr',ic('gift'),'Lojinha',loja],['evo',ic('trend'),'Evolução',evo],['bingo',ic('book'),'Bingo',bingo],['fin',ic('wallet'),'Finanças',()=>''],['dados',ic('db'),'Dados',dados]];
+const TABS=[['ini',ic('home'),'Início',ini],['dia',ic('sun'),'Meu dia',dia],['cal',ic('cal'),'Calendário',cal],['metas',ic('target'),'Metas',metas],['plano',ic('flag'),'Plano',plano2027],['trip',ic('plane'),'Viagens',trView],['pr',ic('gift'),'Lojinha',loja],['evo',ic('trend'),'Evolução',evo],['bingo',ic('book'),'Bingo',bingo],['fin',ic('wallet'),'Finanças',()=>''],['dados',ic('db'),'Dados',dados]];
 function rend(){const t=TABS.find(x=>x[0]==tab);const f=tab==='fin';$('#app').hidden=f;document.getElementById('financePanel').hidden=!f;if(!f){const a=$('#app');a.classList.remove('enter');a.innerHTML=t[3]();if(tab!==lastTab&&!(lastTab===null&&document.getElementById('intro'))){void a.offsetWidth;a.classList.add('enter')}}lastTab=tab;$('#modal').innerHTML=modal;$('#nav').innerHTML=TABS.map(x=>`<button class="${x[0]==tab?'on':''}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('');paintTags()}
 rend();
 </script><script>if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script><script>
